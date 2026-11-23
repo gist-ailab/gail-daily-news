@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robotics & Physical AI Research Daily Digest — 2026-11-23</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Neumorphism Design System — Light */
+  --primary: #006666;
+  --primary-light: #008080;
+  --secondary: #F1F2F5;
+  --surface: #E7E5E4;
+  --surface-card: #E7E5E4;
+  --surface-highlight: #EDE9E3;
+  --text: #1E2938;
+  --text-secondary: #4A5568;
+  --text-tertiary: #8494A7;
+  --border: transparent;
+  --border-highlight: #006666;
+  --accent: #006666;
+  --accent-hover: #004D4D;
+  --star-filled: #FE9900;
+  --star-empty: #C4C4C4;
+  --badge-bg: #D9D7D5;
+  --badge-text: #006666;
+  --success: #00A63D;
+  --warning: #FE9900;
+  --danger: #FF2157;
+  --info: #006666;
+  --radar: #5B4BC4;
+  --radar-soft: rgba(91,75,196,0.10);
+  --gradient-start: #006666;
+  --gradient-mid: #008080;
+  --gradient-end: #00A3A3;
+  --header-text: #F1F2F5;
+  --footer-bg: #1E2938;
+  --footer-text: #8494A7;
+  /* Neumorphic shadows */
+  --neu-light: rgba(255,255,255,0.7);
+  --neu-dark: rgba(0,0,0,0.15);
+  --shadow-raised: 6px 6px 12px var(--neu-dark), -6px -6px 12px var(--neu-light);
+  --shadow-raised-sm: 3px 3px 6px var(--neu-dark), -3px -3px 6px var(--neu-light);
+  --shadow-inset: inset 3px 3px 6px var(--neu-dark), inset -3px -3px 6px var(--neu-light);
+  --shadow-hover: 8px 8px 16px var(--neu-dark), -8px -8px 16px var(--neu-light);
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary: #00CCCC;
+    --primary-light: #33E0E0;
+    --secondary: #2D3748;
+    --surface: #1A202C;
+    --surface-card: #1A202C;
+    --surface-highlight: #222C3C;
+    --text: #E2E8F0;
+    --text-secondary: #A0AEC0;
+    --text-tertiary: #718096;
+    --border: transparent;
+    --border-highlight: #00CCCC;
+    --accent: #00CCCC;
+    --accent-hover: #33E0E0;
+    --star-filled: #FEB800;
+    --star-empty: #4A5568;
+    --badge-bg: #2D3748;
+    --badge-text: #00CCCC;
+    --radar: #A99BFF;
+    --radar-soft: rgba(169,155,255,0.12);
+    --gradient-start: #0D1117;
+    --gradient-mid: #1A202C;
+    --gradient-end: #004D4D;
+    --header-text: #E2E8F0;
+    --footer-bg: #0D1117;
+    --footer-text: #718096;
+    --neu-light: rgba(255,255,255,0.05);
+    --neu-dark: rgba(0,0,0,0.5);
+    --shadow-raised: 6px 6px 12px var(--neu-dark), -6px -6px 12px var(--neu-light);
+    --shadow-raised-sm: 3px 3px 6px var(--neu-dark), -3px -3px 6px var(--neu-light);
+    --shadow-inset: inset 3px 3px 6px var(--neu-dark), inset -3px -3px 6px var(--neu-light);
+    --shadow-hover: 8px 8px 16px var(--neu-dark), -8px -8px 16px var(--neu-light);
+  }
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Space Mono', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, monospace;
+  background: var(--surface);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ── Hero Header ── */
+.hero {
+  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-mid), var(--gradient-end));
+  color: var(--header-text);
+  padding: 3.5rem 1.5rem 3rem;
+  text-align: center;
+  position: relative;
+  width: 100%;
+  max-width: 100vw;
+  overflow: hidden;
+}
+.lab-link {
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  z-index: 2;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--header-text);
+  text-decoration: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: background 0.2s, transform 0.2s;
+  white-space: nowrap;
+}
+.lab-link:hover {
+  background: rgba(255,255,255,0.22);
+  transform: translateY(-1px);
+}
+.lab-link .arrow {
+  margin-left: 0.3rem;
+  font-size: 0.7rem;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(255,255,255,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 30%, rgba(255,255,255,0.04) 0%, transparent 50%);
+  pointer-events: none;
+}
+.hero-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  min-width: 0;
+}
+.hero .icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+}
+.hero h1 {
+  font-family: 'Space Mono', monospace;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  margin-bottom: 0.5rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.hero h1 .title-line {
+  display: inline;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.hero h1 .title-line + .title-line::before {
+  content: ' ';
+}
+.hero .subtitle {
+  font-size: 0.85rem;
+  opacity: 0.8;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+.hero .stats {
+  display: inline-flex;
+  gap: 1.5rem;
+  margin-top: 1.25rem;
+  font-size: 0.75rem;
+  opacity: 0.7;
+  font-weight: 400;
+  max-width: 100%;
+  min-width: 0;
+}
+.hero .stats span {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+/* ── Container ── */
+.container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  min-width: 0;
+}
+
+/* ── Feed Guide ── */
+.feed-guide {
+  margin-bottom: 2rem;
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-raised-sm);
+  color: var(--text-secondary);
+}
+.feed-guide summary {
+  cursor: pointer;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+.guide-body {
+  padding-top: 1rem;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 0.76rem;
+  line-height: 1.7;
+}
+.guide-title {
+  margin: 0.85rem 0 0.35rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.guide-title:first-child { margin-top: 0; }
+.importance-scale {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+.importance-scale div {
+  min-width: 0;
+  padding: 0.55rem 0.6rem;
+  border-radius: 8px;
+  background: var(--badge-bg);
+  box-shadow: var(--shadow-raised-sm);
+}
+.importance-scale strong {
+  display: block;
+  color: var(--star-filled);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+.guide-source-row {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.4rem 0;
+  border-top: 1px solid rgba(132,148,167,0.24);
+}
+.guide-source-category {
+  color: var(--primary);
+  font-family: 'Space Mono', 'Noto Sans KR', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.guide-source-list {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ── Section ── */
+.section {
+  margin-bottom: 2.5rem;
+}
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--badge-bg);
+}
+.section-header h2 {
+  font-family: 'Space Mono', 'Noto Sans KR', monospace;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--primary);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 640px) {
+  /* Keep a track title on one line on a narrow screen. */
+  .section-header h2 { font-size: 0.95rem; }
+}
+.section-description {
+  margin: -0.75rem 0 1.15rem;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+.radar-section {
+  margin-top: 3.25rem;
+  padding: 1.35rem;
+  border-radius: var(--radius-lg);
+  background: var(--radar-soft);
+  box-shadow: var(--shadow-inset);
+}
+.radar-section .section-header {
+  border-bottom-color: var(--radar);
+}
+.radar-section .section-header h2 {
+  color: var(--radar);
+}
+.radar-item {
+  border-left: 3px solid var(--radar);
+}
+/* Radar ranks on its own tier axis, so these badges replace the shared 1-5
+   stars rather than sitting beside them. */
+.radar-tier {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  cursor: help;
+}
+.radar-tier-flagship {
+  color: #fff;
+  background: var(--radar);
+}
+.radar-tier-major {
+  color: var(--radar);
+  background: transparent;
+  border: 1px solid var(--radar);
+}
+.radar-tier-notable {
+  color: var(--text-tertiary);
+  background: transparent;
+  border: 1px solid var(--text-tertiary);
+}
+
+/* ── Item Card (Neumorphic) ── */
+.item {
+  width: 100%;
+  min-width: 0;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 10px;
+  background: var(--surface-card);
+  border: none;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-raised);
+  transition: box-shadow 0.25s ease, transform 0.2s ease;
+}
+.item:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-1px);
+}
+.item.highlight {
+  background: var(--surface-highlight);
+  border-left: 3px solid var(--border-highlight);
+  box-shadow: var(--shadow-raised), inset 0 0 0 1px var(--border-highlight);
+}
+.item-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.item-title {
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  flex: 1;
+  min-width: 200px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.item-title a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.15s;
+  overflow-wrap: anywhere;
+}
+.item-title a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+.item-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+.badge {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  font-weight: 500;
+  padding: 0.2rem 0.55rem;
+  border-radius: 8px;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  box-shadow: var(--shadow-raised-sm);
+}
+.item-date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+.score {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--primary);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.stars {
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  cursor: help;
+}
+.stars .filled { color: var(--star-filled); }
+.stars .empty { color: var(--star-empty); }
+.item.highlight .stars .filled { color: var(--danger); }
+@media (prefers-color-scheme: dark) {
+  .item.highlight .stars .filled { color: var(--star-filled); }
+}
+.item-summary {
+  margin-top: 0.6rem;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.item-taxonomy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.7rem;
+}
+.item-evidence {
+  margin-top: 0.65rem;
+  padding-left: 0.7rem;
+  border-left: 2px solid var(--border-highlight);
+  font-size: 0.76rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+.evidence-setting { font-weight: 600; }
+.evidence-row { margin-top: 0.22rem; }
+.evidence-row strong { color: var(--text-primary); }
+.evidence-source {
+  display: inline-block;
+  padding: 0.35rem 0;
+  color: var(--accent);
+  font-size: 0.7rem;
+  text-underline-offset: 0.18em;
+}
+.item-artifacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.65rem;
+}
+.artifact-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.4rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.5rem;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.artifact-link:hover { text-decoration: underline; }
+.artifact-link:focus-visible, .evidence-source:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.taxonomy-chip {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  font-family: 'JetBrains Mono', 'Noto Sans KR', monospace;
+  font-size: 0.56rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  background: var(--badge-bg);
+  color: var(--text-secondary);
+  box-shadow: var(--shadow-raised-sm);
+}
+.taxonomy-contribution {
+  color: var(--primary);
+  font-weight: 700;
+}
+.taxonomy-platform {
+  color: var(--accent);
+  border: 1px solid var(--text-tertiary);
+}
+.taxonomy-tag {
+  color: var(--text-tertiary);
+}
+.taxonomy-domain {
+  color: var(--radar);
+  font-weight: 700;
+  border: 1px solid var(--radar);
+}
+.taxonomy-event {
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* ── Theme Toggle (Neumorphic) ── */
+.theme-toggle {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: var(--surface);
+  box-shadow: var(--shadow-raised);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+  z-index: 100;
+}
+.theme-toggle:hover {
+  transform: scale(1.08);
+  box-shadow: var(--shadow-hover);
+}
+.theme-toggle:active {
+  box-shadow: var(--shadow-inset);
+  transform: scale(0.96);
+}
+.theme-toggle .icon-light,
+.theme-toggle .icon-dark { display: none; }
+
+html:not([data-theme]) .theme-toggle .icon-light { display: none; }
+html:not([data-theme]) .theme-toggle .icon-dark { display: none; }
+html:not([data-theme]) .theme-toggle::after { content: '🌓'; }
+
+html[data-theme="light"] .theme-toggle .icon-light { display: inline; }
+html[data-theme="light"] .theme-toggle .icon-dark { display: none; }
+html[data-theme="light"] .theme-toggle::after { content: none; }
+
+html[data-theme="dark"] .theme-toggle .icon-light { display: none; }
+html[data-theme="dark"] .theme-toggle .icon-dark { display: inline; }
+html[data-theme="dark"] .theme-toggle::after { content: none; }
+
+/* Force dark when data-theme="dark" */
+html[data-theme="dark"] {
+  --primary: #00CCCC;
+  --primary-light: #33E0E0;
+  --secondary: #2D3748;
+  --surface: #1A202C;
+  --surface-card: #1A202C;
+  --surface-highlight: #222C3C;
+  --text: #E2E8F0;
+  --text-secondary: #A0AEC0;
+  --text-tertiary: #718096;
+  --border: transparent;
+  --border-highlight: #00CCCC;
+  --accent: #00CCCC;
+  --accent-hover: #33E0E0;
+  --star-filled: #FEB800;
+  --star-empty: #4A5568;
+  --badge-bg: #2D3748;
+  --badge-text: #00CCCC;
+  --radar: #A99BFF;
+  --radar-soft: rgba(169,155,255,0.12);
+  --gradient-start: #0D1117;
+  --gradient-mid: #1A202C;
+  --gradient-end: #004D4D;
+  --header-text: #E2E8F0;
+  --footer-bg: #0D1117;
+  --footer-text: #718096;
+  --neu-light: rgba(255,255,255,0.05);
+  --neu-dark: rgba(0,0,0,0.5);
+  --shadow-raised: 6px 6px 12px var(--neu-dark), -6px -6px 12px var(--neu-light);
+  --shadow-raised-sm: 3px 3px 6px var(--neu-dark), -3px -3px 6px var(--neu-light);
+  --shadow-inset: inset 3px 3px 6px var(--neu-dark), inset -3px -3px 6px var(--neu-light);
+  --shadow-hover: 8px 8px 16px var(--neu-dark), -8px -8px 16px var(--neu-light);
+}
+html[data-theme="dark"] .item.highlight .stars .filled { color: #FEB800; }
+
+/* Force light when data-theme="light" */
+html[data-theme="light"] {
+  --primary: #006666;
+  --primary-light: #008080;
+  --secondary: #F1F2F5;
+  --surface: #E7E5E4;
+  --surface-card: #E7E5E4;
+  --surface-highlight: #EDE9E3;
+  --text: #1E2938;
+  --text-secondary: #4A5568;
+  --text-tertiary: #8494A7;
+  --border: transparent;
+  --border-highlight: #006666;
+  --accent: #006666;
+  --accent-hover: #004D4D;
+  --star-filled: #FE9900;
+  --star-empty: #C4C4C4;
+  --badge-bg: #D9D7D5;
+  --badge-text: #006666;
+  --radar: #5B4BC4;
+  --radar-soft: rgba(91,75,196,0.10);
+  --gradient-start: #006666;
+  --gradient-mid: #008080;
+  --gradient-end: #00A3A3;
+  --header-text: #F1F2F5;
+  --footer-bg: #1E2938;
+  --footer-text: #8494A7;
+  --neu-light: rgba(255,255,255,0.7);
+  --neu-dark: rgba(0,0,0,0.15);
+  --shadow-raised: 6px 6px 12px var(--neu-dark), -6px -6px 12px var(--neu-light);
+  --shadow-raised-sm: 3px 3px 6px var(--neu-dark), -3px -3px 6px var(--neu-light);
+  --shadow-inset: inset 3px 3px 6px var(--neu-dark), inset -3px -3px 6px var(--neu-light);
+  --shadow-hover: 8px 8px 16px var(--neu-dark), -8px -8px 16px var(--neu-light);
+}
+html[data-theme="light"] .item.highlight .stars .filled { color: #FF2157; }
+
+/* ── Footer ── */
+footer {
+  background: var(--footer-bg);
+  color: var(--footer-text);
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+  font-size: 0.75rem;
+}
+footer .footer-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+footer .divider {
+  width: 40px;
+  height: 2px;
+  background: var(--text-tertiary);
+  margin: 0.75rem auto;
+  opacity: 0.3;
+}
+footer .credit {
+  margin-top: 0.5rem;
+  font-size: 0.7rem;
+  opacity: 0.7;
+}
+footer .credit a {
+  color: var(--footer-text);
+  text-decoration: none;
+  font-weight: 700;
+}
+footer .credit a:hover { text-decoration: underline; }
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .hero { padding: 3rem 1rem 2rem; }
+  .lab-link {
+    top: 0.6rem;
+    right: 0.7rem;
+    max-width: calc(100% - 1.4rem);
+    font-size: 0.62rem;
+    padding: 0.3rem 0.6rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hero h1 { font-size: 1.35rem; letter-spacing: 0; line-height: 1.35; }
+  .hero h1 .title-line { display: block; }
+  .hero h1 .title-line + .title-line::before { content: none; }
+  .hero .subtitle { font-size: 0.78rem; letter-spacing: 0; line-height: 1.55; }
+  .hero .icon { font-size: 2rem; }
+  .hero .stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    font-size: 0.68rem;
+    opacity: 0.86;
+  }
+  .hero .stats span {
+    flex: 0 1 auto;
+    max-width: 100%;
+    padding: 0.28rem 0.58rem;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+  .hero .stats .desktop-stat { display: none; }
+  .container { padding: 1.25rem 1rem; }
+  .feed-guide { padding: 0.9rem 1rem; }
+  .importance-scale { grid-template-columns: 1fr; }
+  .guide-source-row { grid-template-columns: 1fr; gap: 0.15rem; }
+  .item { padding: 1rem 1.1rem; border-radius: var(--radius-sm); }
+  .item-top { flex-direction: column; gap: 0.4rem; }
+  .item-title { font-size: 0.85rem; min-width: 0; }
+  .section-header h2 { font-size: 1rem; }
+  .radar-section { margin-top: 2.5rem; padding: 1rem; }
+  .theme-toggle { bottom: 16px; right: 16px; width: 40px; height: 40px; }
+
+  /* 모바일: item-meta를 타이틀 아래 가로 배치 */
+  .item-meta {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <a class="lab-link" href="https://sites.google.com/view/gistailab" target="_blank" rel="noopener">GIST AI Lab<span class="arrow">&#8599;</span></a>
+  <div class="hero-inner">
+    <div class="icon">&#9749;</div>
+    <h1><span class="title-line">Robotics & Physical AI</span><span class="title-line">Daily Digest</span></h1>
+    <div class="subtitle">2026-11-23 — <span class="i18n" data-ko="로봇 연구 중심, 핵심 AI 엄선 큐레이션" data-en="Robotics-first research, with selected frontier AI">로봇 연구 중심, 핵심 AI 엄선 큐레이션</span></div>
+    <div class="stats">
+      <span>Robotics 41</span>
+      <span>Frontier AI 2</span>
+      <span class="desktop-stat i18n" data-ko="소스 6개" data-en="6 sources">소스 6개</span>
+      <span class="i18n" data-ko="Robotics 최근 7일 · Frontier AI 최근 15일" data-en="Robotics last 7 days · Frontier AI last 15 days">Robotics 최근 7일 · Frontier AI 최근 15일</span>
+      <span class="desktop-stat">Robotics-first</span>
+      <span class="i18n" data-ko="매일 09:00 KST 업데이트" data-en="Updated daily at 09:00 KST">매일 09:00 KST 업데이트</span>
+      <span class="desktop-stat"><span class="i18n" data-ko="중요도 정렬" data-en="ranked by importance">중요도 정렬</span></span>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+<details class="feed-guide">
+  <summary><span class="i18n" data-ko="분류·중요도·수집 기준" data-en="Taxonomy, importance, and sourcing">분류·중요도·수집 기준</span></summary>
+  <div class="guide-body">
+    <div class="guide-title"><span class="i18n" data-ko="업데이트" data-en="Schedule">업데이트</span></div>
+    <div><span class="i18n" data-ko="매일 08:00 KST 전후 수집을 시작하고, 09:00 KST 전후 공개 페이지에 새 연구 소식을 반영하는 것을 목표로 합니다." data-en="Collection starts around 08:00 KST and the public page aims to carry the new research by about 09:00 KST.">매일 08:00 KST 전후 수집을 시작하고, 09:00 KST 전후 공개 페이지에 새 연구 소식을 반영하는 것을 목표로 합니다.</span></div>
+    <div class="guide-title"><span class="i18n" data-ko="표시 범위" data-en="Window">표시 범위</span></div>
+    <div><span class="i18n" data-ko="로보틱스 본문은 최근 7일, 별도 Frontier AI 레인은 검증된 공개일 기준 최근 15일 이내 항목만 표시합니다. 본문의 날짜 없는 항목은 Hugging Face, GitHub, Papers with Code처럼 일일 트렌딩 피드에서 온 경우에만 포함합니다." data-en="The robotics digest shows the last 7 days; the separate Frontier AI lane shows the last 15 days by verified release date. Undated main-lane items appear only when they come from a daily trending feed such as Hugging Face, GitHub, or Papers with Code.">로보틱스 본문은 최근 7일, 별도 Frontier AI 레인은 검증된 공개일 기준 최근 15일 이내 항목만 표시합니다. 본문의 날짜 없는 항목은 Hugging Face, GitHub, Papers with Code처럼 일일 트렌딩 피드에서 온 경우에만 포함합니다.</span></div>
+    <div class="guide-title"><span class="i18n" data-ko="편집 비중" data-en="Editorial mix">편집 비중</span></div>
+    <div><span class="i18n" data-ko="로보틱스 본문은 최대 50건(핵심 로봇 약 38건, 직접 기여하는 AI 최대 12건), Frontier AI는 별도 최대 10건입니다. Radar는 LLM에 한정하지 않고 멀티모달·비전·공간 3D/4D·비디오/월드 모델·오디오·과학 모델의 중요한 공개를 다룹니다. 품질이 부족하면 억지로 채우지 않습니다." data-en="The robotics digest holds up to 50 items (about 38 core robotics, up to 12 directly enabling AI); the Frontier AI lane adds up to 10 more. Radar is not LLM-only: it covers multimodal, vision, spatial 3D/4D, video/world, audio, and scientific model releases. Neither lane is padded to reach its cap.">로보틱스 본문은 최대 50건(핵심 로봇 약 38건, 직접 기여하는 AI 최대 12건), Frontier AI는 별도 최대 10건입니다. Radar는 LLM에 한정하지 않고 멀티모달·비전·공간 3D/4D·비디오/월드 모델·오디오·과학 모델의 중요한 공개를 다룹니다. 품질이 부족하면 억지로 채우지 않습니다.</span></div>
+    <div><span class="i18n" data-ko="Frontier AI는 이미 소개한 공개 이벤트를 반복하지 않습니다. 같은 모델이라도 새로운 API 공개, 오픈 웨이트, 주요 업데이트처럼 검증된 새 이벤트가 있으면 다시 소개합니다." data-en="Frontier AI does not repeat a release event already covered. The same model may return for a verified new milestone, such as an API launch, open weights, or a major update.">Frontier AI는 이미 소개한 공개 이벤트를 반복하지 않습니다. 같은 모델이라도 새로운 API 공개, 오픈 웨이트, 주요 업데이트처럼 검증된 새 이벤트가 있으면 다시 소개합니다.</span></div>
+    <div class="guide-title"><span class="i18n" data-ko="중요도" data-en="Importance">중요도</span></div>
+    <div class="importance-scale">
+      <div><strong>★★★★★</strong><span class="i18n" data-ko="패러다임 전환, 주요 SOTA 갱신, 대형 오픈소스 모델 공개" data-en="Paradigm shift, major SOTA update, or large open model release">패러다임 전환, 주요 SOTA 갱신, 대형 오픈소스 모델 공개</span></div>
+      <div><strong>★★★★</strong><span class="i18n" data-ko="의미 있는 기술 혁신, 주요 연구소 발표, 코드 공개 우수 논문" data-en="Meaningful technical innovation, major lab result, or strong code-backed paper">의미 있는 기술 혁신, 주요 연구소 발표, 코드 공개 우수 논문</span></div>
+      <div><strong>★★★</strong><span class="i18n" data-ko="유용한 개선, 도구, 데이터셋, 벤치마크, 실용 응용" data-en="Useful improvement, tool, dataset, benchmark, or practical application">유용한 개선, 도구, 데이터셋, 벤치마크, 실용 응용</span></div>
+      <div><strong>★★</strong><span class="i18n" data-ko="니치하지만 해당 분야에서 참고할 만한 결과" data-en="Niche, but worth tracking in its subfield">니치하지만 해당 분야에서 참고할 만한 결과</span></div>
+      <div><strong>★</strong><span class="i18n" data-ko="관련성은 있지만 연구 임팩트가 제한적인 항목" data-en="Related, but limited research impact">관련성은 있지만 연구 임팩트가 제한적인 항목</span></div>
+    </div>
+    <div class="guide-title"><span class="i18n" data-ko="연구 분야" data-en="Research tracks">연구 분야</span></div>
+      <div class="guide-source-row">
+        <div class="guide-source-category">🤖 VLA &amp; Embodied Foundation Models</div>
+        <div class="guide-source-list i18n" data-ko="VLA/WAM, 로봇 파운데이션 모델, 체화 추론, cross-embodiment 정책" data-en="VLA/WAM, robot foundation models, embodied reasoning, cross-embodiment policies">VLA/WAM, 로봇 파운데이션 모델, 체화 추론, cross-embodiment 정책</div>
+      </div>
+      <div class="guide-source-row">
+        <div class="guide-source-category">🖐 Manipulation &amp; Dexterity</div>
+        <div class="guide-source-list i18n" data-ko="파지, 접촉·촉각 기반 정교 조작, 도구 사용, 양팔 협응" data-en="Grasping, contact-rich and tactile dexterity, tool use, bimanual coordination">파지, 접촉·촉각 기반 정교 조작, 도구 사용, 양팔 협응</div>
+      </div>
+      <div class="guide-source-row">
+        <div class="guide-source-category">🎯 Robot Learning, Control &amp; Planning</div>
+        <div class="guide-source-list i18n" data-ko="모방학습·강화학습, 정책 최적화, 작업/동작 계획, 제어, sim-to-real" data-en="Imitation and reinforcement learning, policy optimization, task/motion planning, control, sim-to-real">모방학습·강화학습, 정책 최적화, 작업/동작 계획, 제어, sim-to-real</div>
+      </div>
+      <div class="guide-source-row">
+        <div class="guide-source-category">🦿 Locomotion &amp; Whole-Body Control</div>
+        <div class="guide-source-list i18n" data-ko="보행, 균형, 휴머노이드 전신 제어, loco-manipulation" data-en="Walking, balance, humanoid whole-body control, loco-manipulation">보행, 균형, 휴머노이드 전신 제어, loco-manipulation</div>
+      </div>
+      <div class="guide-source-row">
+        <div class="guide-source-category">🧭 Mobility, Navigation &amp; Autonomy</div>
+        <div class="guide-source-list i18n" data-ko="이동 로봇·모바일 매니퓰레이션, 내비게이션, SLAM, 지상 자율주행" data-en="Mobile robots and mobile manipulation, navigation, SLAM, ground autonomy">이동 로봇·모바일 매니퓰레이션, 내비게이션, SLAM, 지상 자율주행</div>
+      </div>
+      <div class="guide-source-row">
+        <div class="guide-source-category">🚁 Aerial, Field, Marine &amp; Multi-Robot</div>
+        <div class="guide-source-list i18n" data-ko="드론/UAV, 필드·해양 로봇, 군집, 다중 로봇 협업" data-en="Drones/UAVs, field and marine robots, swarms, multi-robot coordination">드론/UAV, 필드·해양 로봇, 군집, 다중 로봇 협업</div>
+      </div>
+      <div class="guide-source-row">
+        <div class="guide-source-category">📊 Data, Benchmarks, Simulation &amp; Tools</div>
+        <div class="guide-source-list i18n" data-ko="로봇 데이터셋·데이터 엔진, 벤치마크, 시뮬레이터, 원격조작, 연구 도구" data-en="Robot datasets and data engines, benchmarks, simulators, teleoperation, research tooling">로봇 데이터셋·데이터 엔진, 벤치마크, 시뮬레이터, 원격조작, 연구 도구</div>
+      </div>
+      <div class="guide-source-row">
+        <div class="guide-source-category">🛠 Hardware, Sensing, Deployment &amp; Safety</div>
+        <div class="guide-source-list i18n" data-ko="로봇 하드웨어·센서, 실시간 시스템, 신뢰성, 안전, 인간-로봇 상호작용" data-en="Robot hardware and sensors, real-time systems, reliability, safety, human-robot interaction">로봇 하드웨어·센서, 실시간 시스템, 신뢰성, 안전, 인간-로봇 상호작용</div>
+      </div>
+      <div class="guide-source-row">
+        <div class="guide-source-category">🧠 Selected Robotics-Enabling AI</div>
+        <div class="guide-source-list i18n" data-ko="로봇 연구에 직접 기여하는 공간지능·효율 추론·학습 인프라" data-en="Spatial intelligence, efficient inference, and learning infrastructure that directly enables robotics">로봇 연구에 직접 기여하는 공간지능·효율 추론·학습 인프라</div>
+      </div>
+      <div class="guide-source-row">
+        <div class="guide-source-category">🔭 Frontier AI</div>
+        <div class="guide-source-list i18n" data-ko="언어 모델에 국한하지 않은 범용 파운데이션 모델의 주요 신규 공개" data-en="Major new releases of broadly reusable foundation models, not limited to language models">언어 모델에 국한하지 않은 범용 파운데이션 모델의 주요 신규 공개</div>
+      </div>
+    <div class="guide-title"><span class="i18n" data-ko="소스 원칙" data-en="Sourcing">소스 원칙</span></div>
+    <div><span class="i18n" data-ko="arXiv·공식 프로젝트/코드/데이터·모델 카드를 원문으로 삼고, GitHub 기반 일일·큐레이션 피드는 새 항목을 발견하는 보조 신호로 사용합니다. 동일 연구와 동시 공개는 canonical ID와 release event 기준 한 건으로 합칩니다." data-en="Canonical records come from arXiv, official project/code/data pages, and model cards. GitHub-based daily and curated feeds are discovery signals only. The same work seen through several feeds is merged into one card by canonical ID and release event.">arXiv·공식 프로젝트/코드/데이터·모델 카드를 원문으로 삼고, GitHub 기반 일일·큐레이션 피드는 새 항목을 발견하는 보조 신호로 사용합니다. 동일 연구와 동시 공개는 canonical ID와 release event 기준 한 건으로 합칩니다.</span></div>
+    <div class="guide-title"><span class="i18n" data-ko="연구 자료와 평가 근거" data-en="Artifacts and evaluation evidence">연구 자료와 평가 근거</span></div>
+    <div><span class="i18n" data-ko="원문에서 확인한 논문·코드·데이터·모델 링크가 있으면 카드에 표시합니다. 평가 환경, 주요 결과와 한계는 근거 페이지가 확인된 경우에만 덧붙이며, 미보고와 해당 없음을 구분합니다." data-en="Cards show paper, code, dataset, and model links when verified in a primary source. Evaluation setting, results, and limitations appear only with a supporting source; not reported and not applicable remain distinct.">원문에서 확인한 논문·코드·데이터·모델 링크가 있으면 카드에 표시합니다. 평가 환경, 주요 결과와 한계는 근거 페이지가 확인된 경우에만 덧붙이며, 미보고와 해당 없음을 구분합니다.</span></div>
+  </div>
+</details>
+
+<div class="section">
+  <div class="section-header">
+    <h2>🤖 VLA &amp; Embodied Foundation Models</h2>
+  </div>
+  <div class="item highlight">
+    <div class="item-top">
+      <div class="item-title"><a href="https://arxiv.org/abs/2611.24360" target="_blank" rel="noopener">Towards Pose-Robust Few-Shot Vision-Language-Action Models</a></div>
+      <div class="item-meta">
+        <span class="badge">arXiv AI</span>
+        <span class="item-date">2026-11-19</span>
+        <span class="stars" title="4/5: meaningful technical innovation, major lab result, or strong code-backed paper" aria-label="4/5: meaningful technical innovation, major lab result, or strong code-backed paper" tabindex="0"><span class="filled">★★★★</span><span class="empty">☆</span></span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="로봇 팔을 계량 보정 타깃, 정적 장면을 월드 앵커로 삼아 단일 RGB-D 프레임에서 카메라·베이스 이동을 추정하고 관측을 정규화(canonicalization)해 퓨샷 VLA의 자세 변화 강건성을 높인 프레임워크." data-en="WACO makes few-shot VLAs robust to bumped cameras and re-docked bases by using the arm as a metric calibration target and the static scene as a world anchor to canonicalize observations from a single RGB-D frame.">로봇 팔을 계량 보정 타깃, 정적 장면을 월드 앵커로 삼아 단일 RGB-D 프레임에서 카메라·베이스 이동을 추정하고 관측을 정규화(canonicalization)해 퓨샷 VLA의 자세 변화 강건성을 높인 프레임워크.</div>
+    <div class="item-evidence"><div class="evidence-setting"><span class="i18n" data-ko="실물 로봇 + 시뮬레이션" data-en="Real robot + simulation">실물 로봇 + 시뮬레이션</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="결과" data-en="Result">결과</span></strong> <span class="i18n" data-ko="시뮬레이션에서 +13.2점, UR5e 실제 4개 과제에서 +36.7점 향상, 정답 오라클 대비 격차의 90%/87% 회복. LIBERO-PoseShift 벤치마크 공개." data-en="Raises shifted success by 13.2 points in simulation and 36.7 points on four real UR5e tasks, recovering 90% and 87% of the gap to a ground-truth oracle; introduces the LIBERO-PoseShift benchmark.">시뮬레이션에서 +13.2점, UR5e 실제 4개 과제에서 +36.7점 향상, 정답 오라클 대비 격차의 90%/87% 회복. LIBERO-PoseShift 벤치마크 공개.</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="한계" data-en="Limitations">한계</span></strong> <span class="i18n" data-ko="RGB-D 입력과 정기구학(forward kinematics)이 필요하다." data-en="Requires an RGB-D frame and known forward kinematics.">RGB-D 입력과 정기구학(forward kinematics)이 필요하다.</span></div><a class="evidence-source" href="https://arxiv.org/abs/2611.24360" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="평가 근거" data-en="Evidence">평가 근거</span></a></div>
+    <div class="item-artifacts"><a class="artifact-link" href="https://github.com/peacelwh/WACO" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="코드" data-en="Code">코드</span></a><a class="artifact-link" href="https://huggingface.co/Bluexxx/WACO-pi05-LIBERO" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="모델" data-en="Model">모델</span></a><a class="artifact-link" href="https://huggingface.co/datasets/Bluexxx/LIBERO-PoseShift" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="데이터" data-en="Dataset">데이터</span></a></div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-contribution">Model / Method</span><span class="taxonomy-chip taxonomy-platform">Manipulator</span><span class="taxonomy-chip taxonomy-tag">VLA</span><span class="taxonomy-chip taxonomy-tag">real robot</span><span class="taxonomy-chip taxonomy-tag">open source</span><span class="taxonomy-chip taxonomy-tag">open weights</span></div>
+  </div>
+  <div class="item highlight">
+    <div class="item-top">
+      <div class="item-title"><a href="https://arxiv.org/abs/2611.24940" target="_blank" rel="noopener">$Z$-sight: Unifying Vision-Language-Action and Latent World Modeling</a></div>
+      <div class="item-meta">
+        <span class="badge">arXiv Computer Vision</span>
+        <span class="item-date">2026-11-19</span>
+        <span class="stars" title="4/5: meaningful technical innovation, major lab result, or strong code-backed paper" aria-label="4/5: meaningful technical innovation, major lab result, or strong code-backed paper" tabindex="0"><span class="filled">★★★★</span><span class="empty">☆</span></span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="VLM에 미래 예측(foresight) 전문가와 연속 액션 전문가를 결합한 혼합 트랜스포머(mixture-of-transformers)로, 픽셀 복원 없이 미래 시각 토큰과 액션을 함께 디노이징하는 로봇 파운데이션 모델." data-en="Z-sight couples a VLM with a foresight expert and an action expert in a mixture-of-transformers, jointly denoising future visual tokens and actions without pixel reconstruction.">VLM에 미래 예측(foresight) 전문가와 연속 액션 전문가를 결합한 혼합 트랜스포머(mixture-of-transformers)로, 픽셀 복원 없이 미래 시각 토큰과 액션을 함께 디노이징하는 로봇 파운데이션 모델.</div>
+    <div class="item-evidence"><div class="evidence-setting"><span class="i18n" data-ko="실물 로봇 + 시뮬레이션" data-en="Real robot + simulation">실물 로봇 + 시뮬레이션</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="결과" data-en="Result">결과</span></strong> <span class="i18n" data-ko="SIMPLE 81.9%(최강 기준선 대비 +9.6점), Unitree G1 휴머노이드 6개 과제 평균 73.3%(+20.0점), 액션 청크당 110 ms." data-en="81.9% success on SIMPLE (+9.6 points over the strongest baseline) and 73.3% across six Unitree G1 humanoid tasks (+20.0 points) at 110 ms per action chunk.">SIMPLE 81.9%(최강 기준선 대비 +9.6점), Unitree G1 휴머노이드 6개 과제 평균 73.3%(+20.0점), 액션 청크당 110 ms.</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="한계" data-en="Limitations">한계</span></strong> <span class="i18n" data-ko="테이블탑 벤치마크에서는 &#x27;경쟁력 있는&#x27; 수준으로만 보고된다." data-en="Tabletop benchmark results are described only as competitive.">테이블탑 벤치마크에서는 &#x27;경쟁력 있는&#x27; 수준으로만 보고된다.</span></div><a class="evidence-source" href="https://arxiv.org/abs/2611.24940" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="평가 근거" data-en="Evidence">평가 근거</span></a></div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-contribution">Model / Method</span><span class="taxonomy-chip taxonomy-platform">Humanoid</span><span class="taxonomy-chip taxonomy-tag">VLA</span><span class="taxonomy-chip taxonomy-tag">world model</span><span class="taxonomy-chip taxonomy-tag">real robot</span></div>
+  </div>
+  <div class="item highlight">
+    <div class="item-top">
+      <div class="item-title"><a href="https://arxiv.org/abs/2611.22395" target="_blank" rel="noopener">CoBoVLA: Decoupling Language from Action with Discrete Codes for Robust and Interpretable Robot Manipulation</a></div>
+      <div class="item-meta">
+        <span class="badge">arXiv Computer Vision</span>
+        <span class="item-date">2026-11-17</span>
+        <span class="stars" title="4/5: meaningful technical innovation, major lab result, or strong code-backed paper" aria-label="4/5: meaningful technical innovation, major lab result, or strong code-backed paper" tabindex="0"><span class="filled">★★★★</span><span class="empty">☆</span></span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="학습된 이산 코드(discrete code)로 언어 이해·계획·제어를 분리한 250M 파라미터 VLA CoBoVLA 제안. 처음 보는 LIBERO-Para 패러프레이즈 4,092개에서 81.1%(SmolVLA 36.5%)를 유지하며 제어 스텝당 17ms로 동작하고, 실패 원인을 단계별로 추적할 수 있다." data-en="CoBoVLA is a 250M-parameter VLA that separates instruction understanding, planning and control through learned discrete codes. It holds 81.1% success across 4,092 unseen LIBERO-Para paraphrases (SmolVLA: 36.5%) at 17 ms per control step, and failures can be traced to individual stages.">학습된 이산 코드(discrete code)로 언어 이해·계획·제어를 분리한 250M 파라미터 VLA CoBoVLA 제안. 처음 보는 LIBERO-Para 패러프레이즈 4,092개에서 81.1%(SmolVLA 36.5%)를 유지하며 제어 스텝당 17ms로 동작하고, 실패 원인을 단계별로 추적할 수 있다.</div>
+    <div class="item-evidence"><div class="evidence-setting"><span class="i18n" data-ko="시뮬레이션" data-en="Simulation">시뮬레이션</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="결과" data-en="Result">결과</span></strong> <span class="i18n" data-ko="동일 프로토콜에서 LIBERO-Goal 91.4%(SmolVLA 82.8%), 처음 보는 패러프레이즈 4,092개에서 81.1%." data-en="91.4% on LIBERO-Goal vs 82.8% for SmolVLA under a matched protocol; 81.1% across 4,092 unseen paraphrases.">동일 프로토콜에서 LIBERO-Goal 91.4%(SmolVLA 82.8%), 처음 보는 패러프레이즈 4,092개에서 81.1%.</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="한계" data-en="Limitations">한계</span></strong> <span class="i18n" data-ko="지시가 잘못 인코딩되면 성공률이 27.2%로 떨어져, 언어 이해가 남은 주요 실패 원인이다." data-en="Success falls to 27.2% when an instruction is mis-encoded, so language understanding remains the main failure source.">지시가 잘못 인코딩되면 성공률이 27.2%로 떨어져, 언어 이해가 남은 주요 실패 원인이다.</span></div><a class="evidence-source" href="https://arxiv.org/abs/2611.22395" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="평가 근거" data-en="Evidence">평가 근거</span></a></div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-contribution">Model / Method</span><span class="taxonomy-chip taxonomy-platform">Manipulator</span><span class="taxonomy-chip taxonomy-tag">VLA</span><span class="taxonomy-chip taxonomy-tag">efficient inference</span></div>
+  </div>
+  <div class="item">
+    <div class="item-top">
+      <div class="item-title"><a href="https://arxiv.org/abs/2611.25575" target="_blank" rel="noopener">Trajectory-Calibrated Merging of Embodied Policies</a></div>
+      <div class="item-meta">
+        <span class="badge">arXiv Robotics</span>
+        <span class="item-date">2026-11-19</span>
+        <span class="stars" title="3/5: useful improvement, tool, dataset, benchmark, or practical application" aria-label="3/5: useful improvement, tool, dataset, benchmark, or practical application" tabindex="0"><span class="filled">★★★</span><span class="empty">☆☆</span></span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="전문가 롤아웃과 반복 액션 생성의 중간 상태로 블록별 가중치를 맞춰, 라우팅·추가 경사 학습 없이 여러 로봇 전문가 정책을 하나로 병합(Model Merging)하는 TCR 제안. π0.5 전문가 4개 병합 시 LIBERO 77.83%." data-en="Trajectory-Calibrated Regression merges robot-policy specialists into one policy with no routing or gradient training, fitting each block on expert rollouts and intermediate denoising states; merging four π0.5 specialists reaches 77.83% on LIBERO, 9.5-33 points above prior merging methods.">전문가 롤아웃과 반복 액션 생성의 중간 상태로 블록별 가중치를 맞춰, 라우팅·추가 경사 학습 없이 여러 로봇 전문가 정책을 하나로 병합(Model Merging)하는 TCR 제안. π0.5 전문가 4개 병합 시 LIBERO 77.83%.</div>
+    <div class="item-evidence"><div class="evidence-setting"><span class="i18n" data-ko="시뮬레이션" data-en="Simulation">시뮬레이션</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="결과" data-en="Result">결과</span></strong> <span class="i18n" data-ko="π0.5 전문가 4개를 병합해 LIBERO 1,200 에피소드에서 77.83% 성공, FeatCal·RegMean·단순 가중치 평균 대비 각각 +9.50·+24.17·+33.00점." data-en="Merging four π0.5 specialists gives 77.83% success over 1,200 LIBERO episodes, beating FeatCal, RegMean and direct weight averaging by 9.50, 24.17 and 33.00 points.">π0.5 전문가 4개를 병합해 LIBERO 1,200 에피소드에서 77.83% 성공, FeatCal·RegMean·단순 가중치 평균 대비 각각 +9.50·+24.17·+33.00점.</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="한계" data-en="Limitations">한계</span></strong> <span class="i18n" data-ko="LIBERO 시뮬레이션에서만 평가했다." data-en="Evaluated only on LIBERO in simulation.">LIBERO 시뮬레이션에서만 평가했다.</span></div><a class="evidence-source" href="https://arxiv.org/abs/2611.25575" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="평가 근거" data-en="Evidence">평가 근거</span></a></div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-contribution">Model / Method</span><span class="taxonomy-chip taxonomy-platform">Manipulator</span><span class="taxonomy-chip taxonomy-tag">VLA</span><span class="taxonomy-chip taxonomy-tag">simulation</span></div>
+  </div>
+  <div class="item">
+    <div class="item-top">
+      <div class="item-title"><a href="https://arxiv.org/abs/2611.26385" target="_blank" rel="noopener">Beyond the Sink Interpretation: Radial Attention in Flow-Based VLA Policies</a></div>
+      <div class="item-meta">
+        <span class="badge">arXiv Robotics</span>
+        <span class="item-date">2026-11-19</span>
+        <span class="stars" title="3/5: useful improvement, tool, dataset, benchmark, or practical application" aria-label="3/5: useful improvement, tool, dataset, benchmark, or practical application" tabindex="0"><span class="filled">★★★</span><span class="empty">☆☆</span></span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="흐름 기반(Flow-Based) π0.5 정책의 첫·끝 액션 토큰이 LLM식 어텐션 싱크(Attention Sink)인지 RoboCasa 5개 과제에서 검증. 이를 가려도 성공률 변화는 4점 미만이며, 실제 싱크인 접두 BOS 토큰의 값을 0으로 하면 최대 13.2점 상승." data-en="Tests whether the high-attention first and last action tokens of a flow-based π0.5 policy behave like LLM attention sinks; they do not (masking them moves success under 4 points), and the prefix BOS token is the real sink, whose value zeroing raised success by up to 13.2 points.">흐름 기반(Flow-Based) π0.5 정책의 첫·끝 액션 토큰이 LLM식 어텐션 싱크(Attention Sink)인지 RoboCasa 5개 과제에서 검증. 이를 가려도 성공률 변화는 4점 미만이며, 실제 싱크인 접두 BOS 토큰의 값을 0으로 하면 최대 13.2점 상승.</div>
+    <div class="item-evidence"><div class="evidence-setting"><span class="i18n" data-ko="시뮬레이션" data-en="Simulation">시뮬레이션</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="결과" data-en="Result">결과</span></strong> <span class="i18n" data-ko="끝 토큰은 액션 키 어텐션의 5.4%만 받고, 250개 쌍 에피소드에서 이를 가려도 성공률 변화가 4점 미만. BOS 값을 0으로 하자 두 실행에서 +13.2점, +6.0점." data-en="Endpoints receive 5.4% of action-key mass; over 250 paired episodes masking them changes success by under 4 points, while zeroing the BOS value raised success by 13.2 and 6.0 points in two runs.">끝 토큰은 액션 키 어텐션의 5.4%만 받고, 250개 쌍 에피소드에서 이를 가려도 성공률 변화가 4점 미만. BOS 값을 0으로 하자 두 실행에서 +13.2점, +6.0점.</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="한계" data-en="Limitations">한계</span></strong> <span class="i18n" data-ko="π0.5 체크포인트 1개, RoboCasa 시뮬레이션 5개 과제에 한정된다." data-en="A single π0.5 checkpoint on five RoboCasa simulation tasks.">π0.5 체크포인트 1개, RoboCasa 시뮬레이션 5개 과제에 한정된다.</span></div><a class="evidence-source" href="https://arxiv.org/abs/2611.26385" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="평가 근거" data-en="Evidence">평가 근거</span></a></div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-contribution">Survey / Analysis</span><span class="taxonomy-chip taxonomy-platform">Cross-Platform</span><span class="taxonomy-chip taxonomy-tag">VLA</span><span class="taxonomy-chip taxonomy-tag">simulation</span></div>
+  </div>
+  <div class="item">
+    <div class="item-top">
+      <div class="item-title"><a href="https://arxiv.org/abs/2611.26196" target="_blank" rel="noopener">EmbodyAgent: Post-Training Embodied VLM Agents via Distillation, SFT, and RL</a></div>
+      <div class="item-meta">
+        <span class="badge">arXiv Robotics</span>
+        <span class="item-date">2026-11-19</span>
+        <span class="stars" title="3/5: useful improvement, tool, dataset, benchmark, or practical application" aria-label="3/5: useful improvement, tool, dataset, benchmark, or practical application" tabindex="0"><span class="filled">★★★</span><span class="empty">☆☆</span></span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="블랙박스 교사 데이터 합성, 지도 미세조정(SFT), 결과 보상 온라인 강화학습(RL)으로 오픈 가중치 9B VLM을 코드 생성형 로봇 에이전트로 만드는 사후학습 스택. LIBERO-Spatial 성공 0→84/100." data-en="End-to-end post-training stack that turns an open-weight 9B VLM into a code-as-policy robot agent through black-box teacher data synthesis, SFT and outcome-reward online RL; held-out LIBERO-Spatial success rises from 0/100 to 14/100 after SFT and 84/100 after RL.">블랙박스 교사 데이터 합성, 지도 미세조정(SFT), 결과 보상 온라인 강화학습(RL)으로 오픈 가중치 9B VLM을 코드 생성형 로봇 에이전트로 만드는 사후학습 스택. LIBERO-Spatial 성공 0→84/100.</div>
+    <div class="item-evidence"><div class="evidence-setting"><span class="i18n" data-ko="시뮬레이션" data-en="Simulation">시뮬레이션</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="결과" data-en="Result">결과</span></strong> <span class="i18n" data-ko="LIBERO-Spatial 미학습 상태 100개에서 기본 9B VLM 0/100 → SFT 14/100 → RL 84/100, 에피소드당 모델 호출 중앙값 36→11회." data-en="On 100 held-out LIBERO-Spatial states success rises from 0/100 (base 9B VLM) to 14/100 after SFT and 84/100 after RL, while median model calls per episode fall from 36 to 11.">LIBERO-Spatial 미학습 상태 100개에서 기본 9B VLM 0/100 → SFT 14/100 → RL 84/100, 에피소드당 모델 호출 중앙값 36→11회.</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="한계" data-en="Limitations">한계</span></strong> <span class="i18n" data-ko="LIBERO-Spatial 시뮬레이션 10개 과제에 한정되며, 결과 보상 RL이 런타임 오류를 스스로 강화하는 현상을 보여 별도 큐레이션이 필요했다." data-en="Ten LIBERO-Spatial simulation tasks; outcome-based RL induced a self-reinforcing runtime-error mode that needed curation.">LIBERO-Spatial 시뮬레이션 10개 과제에 한정되며, 결과 보상 RL이 런타임 오류를 스스로 강화하는 현상을 보여 별도 큐레이션이 필요했다.</span></div><a class="evidence-source" href="https://arxiv.org/abs/2611.26196" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="평가 근거" data-en="Evidence">평가 근거</span></a></div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-contribution">Model / Method</span><span class="taxonomy-chip taxonomy-platform">Manipulator</span><span class="taxonomy-chip taxonomy-tag">RL</span><span class="taxonomy-chip taxonomy-tag">simulation</span></div>
+  </div>
+  <div class="item">
+    <div class="item-top">
+      <div class="item-title"><a href="https://arxiv.org/abs/2611.26376" target="_blank" rel="noopener">Alignment Drives Reuse: Learning Generalizable Robot-Use Agents from Heterogeneous Experience</a></div>
+      <div class="item-meta">
+        <span class="badge">arXiv Robotics</span>
+        <span class="item-date">2026-11-19</span>
+        <span class="stars" title="3/5: useful improvement, tool, dataset, benchmark, or practical application" aria-label="3/5: useful improvement, tool, dataset, benchmark, or practical application" tabindex="0"><span class="filled">★★★</span><span class="empty">☆☆</span></span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="벤치마크·로봇마다 다른 좌표 규약, 센싱·제어 인터페이스, 과제 형식을 정렬해 시연이나 가중치 갱신 없이 상호작용 피드백으로 공유 스킬 라이브러리와 조율 정책(Orchestration Policy)을 함께 개선하는 UniCraft." data-en="UniCraft aligns scene-geometry conventions, sensing/control interfaces and task formats across benchmarks and robots so interaction feedback jointly refines one shared skill library and orchestration policy, with no demonstrations or weight updates.">벤치마크·로봇마다 다른 좌표 규약, 센싱·제어 인터페이스, 과제 형식을 정렬해 시연이나 가중치 갱신 없이 상호작용 피드백으로 공유 스킬 라이브러리와 조율 정책(Orchestration Policy)을 함께 개선하는 UniCraft.</div>
+    <div class="item-evidence"><div class="evidence-setting"><span class="i18n" data-ko="시뮬레이션" data-en="Simulation">시뮬레이션</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="결과" data-en="Result">결과</span></strong> <span class="i18n" data-ko="벤치마크 3종·로봇 6종을 섞어 학습해 미학습 과제 성공률이 LIBERO-PRO +9~28점, RoboTwin 2.0 +10.8~13.3점, RoboCasa365 +3.1~14.4점. 고정 스킬은 새 로봇 4종·에이전트 모델 5종에 제로샷 전이." data-en="Interleaving 3 benchmarks and 6 embodiments improves unseen-task success by 9-28 points on LIBERO-PRO, 10.8-13.3 on RoboTwin 2.0 and 3.1-14.4 on RoboCasa365; frozen skills transfer zero-shot to 4 new embodiments and 5 agent models.">벤치마크 3종·로봇 6종을 섞어 학습해 미학습 과제 성공률이 LIBERO-PRO +9~28점, RoboTwin 2.0 +10.8~13.3점, RoboCasa365 +3.1~14.4점. 고정 스킬은 새 로봇 4종·에이전트 모델 5종에 제로샷 전이.</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="한계" data-en="Limitations">한계</span></strong> <span class="i18n" data-ko="시뮬레이션 벤치마크 결과뿐이다." data-en="Simulation benchmarks only.">시뮬레이션 벤치마크 결과뿐이다.</span></div><a class="evidence-source" href="https://arxiv.org/abs/2611.26376" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="평가 근거" data-en="Evidence">평가 근거</span></a></div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-contribution">Model / Method</span><span class="taxonomy-chip taxonomy-platform">Cross-Platform</span><span class="taxonomy-chip taxonomy-tag">simulation</span></div>
+  </div>
+  <div class="item">
+    <div class="item-top">
+      <div class="item-title"><a href="https://arxiv.org/abs/2611.24708" target="_blank" rel="noopener">F$^3$: What Makes Good Experience in World-Action Models?</a></div>
+      <div class="item-meta">
+        <span class="badge">arXiv AI</span>
+        <span class="item-date">2026-11-18</span>
+        <span class="stars" title="3/5: useful improvement, tool, dataset, benchmark, or practical application" aria-label="3/5: useful improvement, tool, dataset, benchmark, or practical application" tabindex="0"><span class="filled">★★★</span><span class="empty">☆☆</span></span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="월드 액션 모델(World Action Model)에서 경험의 가치는 무엇을 저장하고 언제·어디에 주입하느냐에 달려 있음을 보이고, 성공·실패 롤아웃을 검증된 작업 기록으로 압축해 접두·행동 사전(Action Prior)으로 넣는 F³ 제안." data-en="Shows that experience helps a world-action model only through what is stored, when it is used and where it enters the policy, and proposes F³ (Form, Fit, Fusion) to compress success and failure rollouts into verified operation records injected as a prefix and action prior.">월드 액션 모델(World Action Model)에서 경험의 가치는 무엇을 저장하고 언제·어디에 주입하느냐에 달려 있음을 보이고, 성공·실패 롤아웃을 검증된 작업 기록으로 압축해 접두·행동 사전(Action Prior)으로 넣는 F³ 제안.</div>
+    <div class="item-evidence"><div class="evidence-setting"><span class="i18n" data-ko="시뮬레이션" data-en="Simulation">시뮬레이션</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="결과" data-en="Result">결과</span></strong> <span class="i18n" data-ko="200개 예시로 한 번 학습해 Cosmos 3 Nano 대비 MolmoSpaces·RoboLab 성공률 +12.0·+10.8점, 성공까지 스텝 12.2%·11.3% 감소, 회귀 57% 감소." data-en="Trained once on 200 examples, it raises success over native Cosmos 3 Nano by 12.0 and 10.8 points on MolmoSpaces and RoboLab, cuts steps to success by 12.2% and 11.3%, and reduces regressions by 57%.">200개 예시로 한 번 학습해 Cosmos 3 Nano 대비 MolmoSpaces·RoboLab 성공률 +12.0·+10.8점, 성공까지 스텝 12.2%·11.3% 감소, 회귀 57% 감소.</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="한계" data-en="Limitations">한계</span></strong> <span class="i18n" data-ko="시뮬레이션 벤치마크 결과뿐이다." data-en="Simulation benchmarks only.">시뮬레이션 벤치마크 결과뿐이다.</span></div><a class="evidence-source" href="https://arxiv.org/abs/2611.24708" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="평가 근거" data-en="Evidence">평가 근거</span></a></div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-contribution">Model / Method</span><span class="taxonomy-chip taxonomy-platform">Cross-Platform</span><span class="taxonomy-chip taxonomy-tag">world model</span><span class="taxonomy-chip taxonomy-tag">simulation</span></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <h2>🖐 Manipulation &amp; Dexterity</h2>
+  </div>
+  <div class="item highlight">
+    <div class="item-top">
+      <div class="item-title"><a href="https://arxiv.org/abs/2611.24182" target="_blank" rel="noopener">ART: Bridging the Embodiment Gap in 3D Human-to-Robot Affordance Transfer</a></div>
+      <div class="item-meta">
+        <span class="badge">arXiv Computer Vision</span>
+        <span class="item-date">2026-11-19</span>
+        <span class="stars" title="4/5: meaningful technical innovation, major lab result, or strong code-backed paper" aria-label="4/5: meaningful technical innovation, major lab result, or strong code-backed paper" tabindex="0"><span class="filled">★★★★</span><span class="empty">☆</span></span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="인간-로봇 3D 어포던스 전이(affordance transfer) 과제와 인간 사전·시뮬레이션 검증 로봇 레이블을 쌍으로 단 HPAD 벤치마크를 제시하고, 인간 어포던스를 그리퍼 실행 가능 분포로 변환하는 ART 제안." data-en="ART defines 3D human-to-robot affordance transfer, introduces the HPAD benchmark with paired human-prior and simulation-validated robot labels, and maps human affordances to gripper-executable distributions.">인간-로봇 3D 어포던스 전이(affordance transfer) 과제와 인간 사전·시뮬레이션 검증 로봇 레이블을 쌍으로 단 HPAD 벤치마크를 제시하고, 인간 어포던스를 그리퍼 실행 가능 분포로 변환하는 ART 제안.</div>
+    <div class="item-evidence"><div class="evidence-setting"><span class="i18n" data-ko="실물 로봇 + 시뮬레이션" data-en="Real robot + simulation">실물 로봇 + 시뮬레이션</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="결과" data-en="Result">결과</span></strong> <span class="i18n" data-ko="HPAD는 물체 2,137개·80개 범주·2.7만 개 이상 물체-행동 쌍. 6자유도 팔·평행 그리퍼 2,400회 실행 벤치마크에서 ART 480회 중 86.5% 성공." data-en="HPAD covers 2,137 objects, 80 categories and 27,000+ object-action pairs; on a 6-DoF arm with a parallel gripper ART reaches 86.5% over 480 trials in a 2,400-execution benchmark.">HPAD는 물체 2,137개·80개 범주·2.7만 개 이상 물체-행동 쌍. 6자유도 팔·평행 그리퍼 2,400회 실행 벤치마크에서 ART 480회 중 86.5% 성공.</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="한계" data-en="Limitations">한계</span></strong> <span class="i18n" data-ko="실제 실험은 평행 그리퍼에 한정된다." data-en="Real tests use a parallel-jaw gripper only.">실제 실험은 평행 그리퍼에 한정된다.</span></div><a class="evidence-source" href="https://arxiv.org/abs/2611.24182" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="평가 근거" data-en="Evidence">평가 근거</span></a></div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-contribution">Model / Method</span><span class="taxonomy-chip taxonomy-platform">Manipulator</span><span class="taxonomy-chip taxonomy-tag">dataset</span><span class="taxonomy-chip taxonomy-tag">benchmark</span><span class="taxonomy-chip taxonomy-tag">real robot</span></div>
+  </div>
+  <div class="item">
+    <div class="item-top">
+      <div class="item-title"><a href="https://arxiv.org/abs/2611.23858" target="_blank" rel="noopener">LAGR: Language-Aware Grasp Re-Ranking for Task Oriented Grasping</a></div>
+      <div class="item-meta">
+        <span class="badge">arXiv AI</span>
+        <span class="item-date">2026-11-19</span>
+        <span class="stars" title="3/5: useful improvement, tool, dataset, benchmark, or practical application" aria-label="3/5: useful improvement, tool, dataset, benchmark, or practical application" tabindex="0"><span class="filled">★★★</span><span class="empty">☆☆</span></span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="268만 개 과제 지향 파지 주석 데이터셋을 구축하고, 물리적 타당성 점수가 붙은 파지 후보를 언어 조건 재순위기(re-ranker)가 함께 비교해 고르는 과제 지향 파지(task-oriented grasping) 방법." data-en="LAGR builds a 2.68M-annotation task-oriented grasp dataset and re-ranks feasibility-scored grasp proposals with a language-conditioned scorer that reasons over all proposals jointly.">268만 개 과제 지향 파지 주석 데이터셋을 구축하고, 물리적 타당성 점수가 붙은 파지 후보를 언어 조건 재순위기(re-ranker)가 함께 비교해 고르는 과제 지향 파지(task-oriented grasping) 방법.</div>
+    <div class="item-evidence"><div class="evidence-setting"><span class="i18n" data-ko="실물 로봇 + 시뮬레이션" data-en="Real robot + simulation">실물 로봇 + 시뮬레이션</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="결과" data-en="Result">결과</span></strong> <span class="i18n" data-ko="100,911개 이미지-과제 쌍, 268만 개 5자유도 파지 주석. 차상위 방법 대비 +9.3점, Franka Research 3로 실제 물체 검증." data-en="Dataset of 2.68M scored 5-DoF grasps over 100,911 image-task pairs; LAGR beats the next best method by 9.3 points and is validated on real objects with a Franka Research 3.">100,911개 이미지-과제 쌍, 268만 개 5자유도 파지 주석. 차상위 방법 대비 +9.3점, Franka Research 3로 실제 물체 검증.</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="한계" data-en="Limitations">한계</span></strong> <span class="i18n" data-ko="물체 범주가 17개이며 초록에 실제 로봇 성공률은 없다." data-en="17 object categories; real-robot success rates are not given in the abstract.">물체 범주가 17개이며 초록에 실제 로봇 성공률은 없다.</span></div><a class="evidence-source" href="https://arxiv.org/abs/2611.23858" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="평가 근거" data-en="Evidence">평가 근거</span></a></div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-contribution">Model / Method</span><span class="taxonomy-chip taxonomy-platform">Manipulator</span><span class="taxonomy-chip taxonomy-tag">dataset</span><span class="taxonomy-chip taxonomy-tag">real robot</span></div>
+  </div>
+  <div class="item">
+    <div class="item-top">
+      <div class="item-title"><a href="https://arxiv.org/abs/2611.23676" target="_blank" rel="noopener">Finetuning VLAs for Dexterous Manipulation: The Right Checkpoint Is All You Need</a></div>
+      <div class="item-meta">
+        <span class="badge">arXiv Machine Learning</span>
+        <span class="item-date">2026-11-19</span>
+        <span class="stars" title="3/5: useful improvement, tool, dataset, benchmark, or practical application" aria-label="3/5: useful improvement, tool, dataset, benchmark, or practical application" tabindex="0"><span class="filled">★★★</span><span class="empty">☆☆</span></span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="π0.5를 LEAP 손에 SFT와 확산 스티어링 강화학습(DSRL)으로 적응시키는 연구로, SFT 최고 체크포인트가 스티어링에 최적이 아니며 VLM 고정·액션 전문가 전체 학습을 권장." data-en="A study of adapting pi0.5 to a LEAP hand with SFT plus diffusion-steering RL finds that the best SFT checkpoint is rarely the most steerable and recommends freezing the VLM while fully training the action expert.">π0.5를 LEAP 손에 SFT와 확산 스티어링 강화학습(DSRL)으로 적응시키는 연구로, SFT 최고 체크포인트가 스티어링에 최적이 아니며 VLM 고정·액션 전문가 전체 학습을 권장.</div>
+    <div class="item-evidence"><div class="evidence-setting"><span class="i18n" data-ko="시뮬레이션" data-en="Simulation">시뮬레이션</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="결과" data-en="Result">결과</span></strong> <span class="i18n" data-ko="시뮬레이션 2개 과제·5개 레시피 비교에서 SFT 성공률과 DSRL 이후 성공률의 상관이 낮고 LoRA가 가장 조종하기 어려웠다." data-en="Across five fine-tuning recipes on two simulated tasks, SFT success correlates poorly with post-DSRL success, and LoRA is the least steerable recipe.">시뮬레이션 2개 과제·5개 레시피 비교에서 SFT 성공률과 DSRL 이후 성공률의 상관이 낮고 LoRA가 가장 조종하기 어려웠다.</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="한계" data-en="Limitations">한계</span></strong> <span class="i18n" data-ko="소수 시연·시뮬레이션 2개 과제뿐이며 실제 손 실험은 없다." data-en="Two simulated tasks with a handful of demonstrations; no real-hand test.">소수 시연·시뮬레이션 2개 과제뿐이며 실제 손 실험은 없다.</span></div><a class="evidence-source" href="https://arxiv.org/abs/2611.23676" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="평가 근거" data-en="Evidence">평가 근거</span></a></div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-contribution">Survey / Analysis</span><span class="taxonomy-chip taxonomy-platform">Dexterous Hand</span><span class="taxonomy-chip taxonomy-tag">VLA</span><span class="taxonomy-chip taxonomy-tag">dexterity</span><span class="taxonomy-chip taxonomy-tag">RL</span><span class="taxonomy-chip taxonomy-tag">simulation</span></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <h2>🎯 Robot Learning, Control &amp; Planning</h2>
+  </div>
+  <div class="item highlight">
+    <div class="item-top">
+      <div class="item-title"><a href="https://arxiv.org/abs/2611.23843" target="_blank" rel="noopener">RePlan-VLA: Progress-Aware Replanning for Long-Horizon Vision-Language-Action Models</a></div>
+      <div class="item-meta">
+        <span class="badge">arXiv AI</span>
+        <span class="item-date">2026-11-19</span>
+        <span class="stars" title="4/5: meaningful technical innovation, major lab result, or strong code-backed paper" aria-label="4/5: meaningful technical innovation, major lab result, or strong code-backed paper" tabindex="0"><span class="filled">★★★★</span><span class="empty">☆</span></span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="VLA를 미세조정하지 않고 동작 진행도를 감시해 관측 결과에 따라 남은 계획을 수정하는 실행 인지형 재계획(replanning) 프레임워크로 장기 과제 성능을 높임." data-en="RePlan-VLA wraps any frozen VLA in an execution-aware loop that monitors motion progress and revises the remaining plan from observed outcomes, with no VLA fine-tuning.">VLA를 미세조정하지 않고 동작 진행도를 감시해 관측 결과에 따라 남은 계획을 수정하는 실행 인지형 재계획(replanning) 프레임워크로 장기 과제 성능을 높임.</div>
+    <div class="item-evidence"><div class="evidence-setting"><span class="i18n" data-ko="실물 로봇 + 시뮬레이션" data-en="Real robot + simulation">실물 로봇 + 시뮬레이션</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="결과" data-en="Result">결과</span></strong> <span class="i18n" data-ko="차상위 기준선 대비 RoboCasa365 +21.9%, CALVIN +10.4% 성공률 향상, Franka Research 3 실제 배포 검증." data-en="Improves success by 21.9% on RoboCasa365 and 10.4% on CALVIN over the next strongest baseline, with real deployment on a Franka Research 3.">차상위 기준선 대비 RoboCasa365 +21.9%, CALVIN +10.4% 성공률 향상, Franka Research 3 실제 배포 검증.</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="한계" data-en="Limitations">한계</span></strong> <span class="i18n" data-ko="초록의 실제 로봇 결과는 정성적이다." data-en="Real-robot results are qualitative in the abstract.">초록의 실제 로봇 결과는 정성적이다.</span></div><a class="evidence-source" href="https://arxiv.org/abs/2611.23843" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="평가 근거" data-en="Evidence">평가 근거</span></a></div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-contribution">Model / Method</span><span class="taxonomy-chip taxonomy-platform">Manipulator</span><span class="taxonomy-chip taxonomy-tag">VLA</span><span class="taxonomy-chip taxonomy-tag">planning</span><span class="taxonomy-chip taxonomy-tag">real robot</span></div>
+  </div>
+  <div class="item highlight">
+    <div class="item-top">
+      <div class="item-title"><a href="https://arxiv.org/abs/2611.23620" target="_blank" rel="noopener">How Uncertain Is My Action? Self-Correcting Visual Planning with Frozen World Models</a></div>
+      <div class="item-meta">
+        <span class="badge">arXiv Machine Learning</span>
+        <span class="item-date">2026-11-19</span>
+        <span class="stars" title="4/5: meaningful technical innovation, major lab result, or strong code-backed paper" aria-label="4/5: meaningful technical innovation, major lab result, or strong code-backed paper" tabindex="0"><span class="filled">★★★★</span><span class="empty">☆</span></span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="고정 잠재 월드 모델을 역으로 돌려 가정한 구동 편차의 점수를 매기고, 시각 MPC 계획기가 명령-실행 행동 불일치를 감지·추정(오차 범위 포함)·보정하게 하는 방법." data-en="Runs a frozen latent world model in reverse to score hypothesized actuation shifts, letting a visual MPC planner detect, estimate with error bars, and compensate a mismatch between commanded and executed actions.">고정 잠재 월드 모델을 역으로 돌려 가정한 구동 편차의 점수를 매기고, 시각 MPC 계획기가 명령-실행 행동 불일치를 감지·추정(오차 범위 포함)·보정하게 하는 방법.</div>
+    <div class="item-evidence"><div class="evidence-setting"><span class="i18n" data-ko="실물 로봇 + 시뮬레이션" data-en="Real robot + simulation">실물 로봇 + 시뮬레이션</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="결과" data-en="Result">결과</span></strong> <span class="i18n" data-ko="자기 보정으로 PushT 성공률 0.650→0.862. 실제 팔에서 엔코더가 못 잡는 베이스 관절 오프셋을 찾아 도달 오차 36 mm→3-5 mm." data-en="Self-correction raises PushT success from 0.650 to 0.862; on a real arm it finds a base-joint offset no encoder registers and cuts reach error from 36 mm to 3-5 mm.">자기 보정으로 PushT 성공률 0.650→0.862. 실제 팔에서 엔코더가 못 잡는 베이스 관절 오프셋을 찾아 도달 오차 36 mm→3-5 mm.</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="한계" data-en="Limitations">한계</span></strong> <span class="i18n" data-ko="더 어려운 OGBench-Cube에서는 0.378→0.432로 개선 폭이 작다." data-en="Gain on the harder OGBench-Cube task is modest (0.378 to 0.432).">더 어려운 OGBench-Cube에서는 0.378→0.432로 개선 폭이 작다.</span></div><a class="evidence-source" href="https://arxiv.org/abs/2611.23620" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="평가 근거" data-en="Evidence">평가 근거</span></a></div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-contribution">Model / Method</span><span class="taxonomy-chip taxonomy-platform">Manipulator</span><span class="taxonomy-chip taxonomy-tag">world model</span><span class="taxonomy-chip taxonomy-tag">planning</span><span class="taxonomy-chip taxonomy-tag">real robot</span></div>
+  </div>
+  <div class="item highlight">
+    <div class="item-top">
+      <div class="item-title"><a href="https://arxiv.org/abs/2611.22174" target="_blank" rel="noopener">Reconfiguring Procedural Knowledge for Compositional Robot Skill Adaptation</a></div>
+      <div class="item-meta">
+        <span class="badge">arXiv AI</span>
+        <span class="item-date">2026-11-17</span>
+        <span class="stars" title="4/5: meaningful technical innovation, major lab result, or strong code-backed paper" aria-label="4/5: meaningful technical innovation, major lab result, or strong code-backed paper" tabindex="0"><span class="filled">★★★★</span><span class="empty">☆</span></span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="재학습 대신 여러 절차 관점(procedure view)에 저장된 스킬 전이를 재조합해 새 목표에 적응하는 RecPo 제안(NeurIPS 2026). 확장된 Franka Kitchen 장기 과제에서 순서 완수율 91.9%를 에피소드당 1.0ms 추론으로 달성했고, 실제 로봇에서는 국소 메모리 편집만으로 적응했다." data-en="RecPo (NeurIPS 2026) adapts robot skills by recomposing stored skill-induced transitions across multiple procedure views instead of retraining. It reaches 91.9% ordered completion on extended Franka Kitchen long-horizon tasks with 1.0 ms of task inference, and adapts on a real robot through local memory edits.">재학습 대신 여러 절차 관점(procedure view)에 저장된 스킬 전이를 재조합해 새 목표에 적응하는 RecPo 제안(NeurIPS 2026). 확장된 Franka Kitchen 장기 과제에서 순서 완수율 91.9%를 에피소드당 1.0ms 추론으로 달성했고, 실제 로봇에서는 국소 메모리 편집만으로 적응했다.</div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-contribution">Model / Method</span><span class="taxonomy-chip taxonomy-platform">Manipulator</span><span class="taxonomy-chip taxonomy-tag">planning</span><span class="taxonomy-chip taxonomy-tag">real robot</span></div>
+  </div>
+  <div class="item">
+    <div class="item-top">
+      <div class="item-title"><a href="https://arxiv.org/abs/2611.25398" target="_blank" rel="noopener">RefreshGrad: An Online Adaptive Data-sampling Method for Diffusion-based Visuomotor Learning</a></div>
+      <div class="item-meta">
+        <span class="badge">arXiv Robotics</span>
+        <span class="item-date">2026-11-19</span>
+        <span class="stars" title="3/5: useful improvement, tool, dataset, benchmark, or practical application" aria-label="3/5: useful improvement, tool, dataset, benchmark, or practical application" tabindex="0"><span class="filled">★★★</span><span class="empty">☆☆</span></span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="학습 중 정책 고유 신호 5가지로 시연 시간 구간의 가치를 주기적으로 다시 매겨 샘플링 가중치를 조정하는 온라인 적응형 데이터 샘플링(Adaptive Data Sampling) 기법. LIBERO-Plus 10개 과제에서 시각 교란 시 60.7%→76.1%." data-en="Online adaptive data sampling that periodically rescores demonstration time windows with five policy-native signals and reweights them during VLA training, without changing architecture, objective or inference cost; on ten LIBERO-Plus tasks success under visual perturbation rises from 60.7% to 76.1%.">학습 중 정책 고유 신호 5가지로 시연 시간 구간의 가치를 주기적으로 다시 매겨 샘플링 가중치를 조정하는 온라인 적응형 데이터 샘플링(Adaptive Data Sampling) 기법. LIBERO-Plus 10개 과제에서 시각 교란 시 60.7%→76.1%.</div>
+    <div class="item-evidence"><div class="evidence-setting"><span class="i18n" data-ko="시뮬레이션" data-en="Simulation">시뮬레이션</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="결과" data-en="Result">결과</span></strong> <span class="i18n" data-ko="시각 교란 조건 평균 성공률 60.7%(균등)·68.2%(FAKTUAL)→76.1%, 정상 장면 57.4%·73.3%→81.3%." data-en="Average success rises from 60.7% (uniform) and 68.2% (FAKTUAL) to 76.1% under visual perturbations, and from 57.4% and 73.3% to 81.3% in clean scenes.">시각 교란 조건 평균 성공률 60.7%(균등)·68.2%(FAKTUAL)→76.1%, 정상 장면 57.4%·73.3%→81.3%.</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="한계" data-en="Limitations">한계</span></strong> <span class="i18n" data-ko="LIBERO-Plus 시뮬레이션 결과뿐이다." data-en="Simulation only (LIBERO-Plus).">LIBERO-Plus 시뮬레이션 결과뿐이다.</span></div><a class="evidence-source" href="https://arxiv.org/abs/2611.25398" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="평가 근거" data-en="Evidence">평가 근거</span></a></div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-contribution">Model / Method</span><span class="taxonomy-chip taxonomy-platform">Manipulator</span><span class="taxonomy-chip taxonomy-tag">VLA</span><span class="taxonomy-chip taxonomy-tag">imitation learning</span><span class="taxonomy-chip taxonomy-tag">simulation</span></div>
+  </div>
+  <div class="item">
+    <div class="item-top">
+      <div class="item-title"><a href="https://arxiv.org/abs/2611.25400" target="_blank" rel="noopener">Dune: A Zeroth-Order Optimizer with Time-Conditioned Historical Error Regression for VLA Test-Time Adaptation</a></div>
+      <div class="item-meta">
+        <span class="badge">arXiv Robotics</span>
+        <span class="item-date">2026-11-19</span>
+        <span class="stars" title="3/5: useful improvement, tool, dataset, benchmark, or practical application" aria-label="3/5: useful improvement, tool, dataset, benchmark, or practical application" tabindex="0"><span class="filled">★★★</span><span class="empty">☆☆</span></span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="역전파 없이 VLA를 배포 중 적응(Test-Time Adaptation)시키기 위해, 과거 최적화 동역학에서 학습한 시간 조건 오차 예측기와 순간 영차(Zeroth-Order) 추정을 결합해 분산을 줄인 최적화기 Dune." data-en="Zeroth-order optimizer for low-memory VLA test-time adaptation that fuses a learned, time-conditioned historical-error predictor with instantaneous ZO estimates, reducing variance without backpropagation or extra forward passes; improves long-horizon stability on LIBERO and real robots.">역전파 없이 VLA를 배포 중 적응(Test-Time Adaptation)시키기 위해, 과거 최적화 동역학에서 학습한 시간 조건 오차 예측기와 순간 영차(Zeroth-Order) 추정을 결합해 분산을 줄인 최적화기 Dune.</div>
+    <div class="item-evidence"><div class="evidence-setting"><span class="i18n" data-ko="실물 로봇 + 시뮬레이션" data-en="Real robot + simulation">실물 로봇 + 시뮬레이션</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="결과" data-en="Result">결과</span></strong> <span class="i18n" data-ko="LIBERO와 실제 로봇에서 낮은 메모리로 기준선보다 높은 성공률을 보고하며, 절제 실험으로 폐루프 안정성과 교란 후 회복 개선을 확인." data-en="Reports higher success than baselines on LIBERO and real-world robots at a low memory footprint, with ablations showing better closed-loop stability and post-disturbance recovery.">LIBERO와 실제 로봇에서 낮은 메모리로 기준선보다 높은 성공률을 보고하며, 절제 실험으로 폐루프 안정성과 교란 후 회복 개선을 확인.</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="한계" data-en="Limitations">한계</span></strong> <span class="i18n" data-ko="초록에 성공률 수치가 없다." data-en="The abstract gives no success-rate numbers.">초록에 성공률 수치가 없다.</span></div><a class="evidence-source" href="https://arxiv.org/abs/2611.25400" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="평가 근거" data-en="Evidence">평가 근거</span></a></div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-contribution">Model / Method</span><span class="taxonomy-chip taxonomy-platform">Manipulator</span><span class="taxonomy-chip taxonomy-tag">VLA</span><span class="taxonomy-chip taxonomy-tag">real robot</span></div>
+  </div>
+  <div class="item">
+    <div class="item-top">
+      <div class="item-title"><a href="https://arxiv.org/abs/2611.25777" target="_blank" rel="noopener">Hindsight Self-Distillation: Teaching Robots to Act from the Present</a></div>
+      <div class="item-meta">
+        <span class="badge">arXiv Robotics</span>
+        <span class="item-date">2026-11-19</span>
+        <span class="stars" title="3/5: useful improvement, tool, dataset, benchmark, or practical application" aria-label="3/5: useful improvement, tool, dataset, benchmark, or practical application" tabindex="0"><span class="filled">★★★</span><span class="empty">☆☆</span></span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="시연의 이후 프레임까지 보는 교사와 현재 프레임만 보는 학생이 인코더·액션 예측기를 공유하며 시각 요약을 증류하는 사후 자기증류(Hindsight Self-Distillation). LIBERO 98.50%, RoboTwin 2.0 92.31%." data-en="Hindsight Self-Distillation trains a teacher that sees later demonstration frames and a current-frame student sharing its encoder and action predictor, teaching the policy what to extract from present images; reaches 98.50% on LIBERO and 92.31% on RoboTwin 2.0.">시연의 이후 프레임까지 보는 교사와 현재 프레임만 보는 학생이 인코더·액션 예측기를 공유하며 시각 요약을 증류하는 사후 자기증류(Hindsight Self-Distillation). LIBERO 98.50%, RoboTwin 2.0 92.31%.</div>
+    <div class="item-evidence"><div class="evidence-setting"><span class="i18n" data-ko="시뮬레이션" data-en="Simulation">시뮬레이션</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="결과" data-en="Result">결과</span></strong> <span class="i18n" data-ko="LIBERO 평균 98.50%, RoboTwin 2.0 92.31%. 배포 시 학생은 현재 이미지를 한 번만 인코딩하고 모든 디노이징 스텝에서 재사용한다." data-en="Average success of 98.50% on LIBERO and 92.31% on RoboTwin 2.0; at deployment the student encodes current images once and reuses its summaries at every denoising step.">LIBERO 평균 98.50%, RoboTwin 2.0 92.31%. 배포 시 학생은 현재 이미지를 한 번만 인코딩하고 모든 디노이징 스텝에서 재사용한다.</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="한계" data-en="Limitations">한계</span></strong> <span class="i18n" data-ko="시뮬레이션 벤치마크 결과만 보고됐다." data-en="Only simulation benchmarks are reported.">시뮬레이션 벤치마크 결과만 보고됐다.</span></div><a class="evidence-source" href="https://arxiv.org/abs/2611.25777" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="평가 근거" data-en="Evidence">평가 근거</span></a></div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-contribution">Model / Method</span><span class="taxonomy-chip taxonomy-platform">Manipulator</span><span class="taxonomy-chip taxonomy-tag">imitation learning</span><span class="taxonomy-chip taxonomy-tag">simulation</span></div>
+  </div>
+  <div class="item">
+    <div class="item-top">
+      <div class="item-title"><a href="https://arxiv.org/abs/2611.24229" target="_blank" rel="noopener">ProbeShare: Probing a Few, Sharing Across Many for Fast World-Model Planning</a></div>
+      <div class="item-meta">
+        <span class="badge">arXiv Robotics</span>
+        <span class="item-date">2026-11-18</span>
+        <span class="stars" title="3/5: useful improvement, tool, dataset, benchmark, or practical application" aria-label="3/5: useful improvement, tool, dataset, benchmark, or practical application" tabindex="0"><span class="filled">★★★</span><span class="empty">☆☆</span></span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="고정 결합 임베딩 월드 모델(World Model) 기반 CEM 계획에서 소수 대표 후보만 직접 평가하고 나머지는 장면·기하 인지 가중으로 재구성하는 ProbeShare. RoboCasa 4개 과제에서 RoboJEPA 대비 계획 속도 43.8~128.9배." data-en="Speeds CEM planning with a frozen joint-embedding world model by evaluating a few representative probes and reconstructing every other candidate&#x27;s feature grid through scene-conditioned, geometry-aware weighting; 43.8-128.9x faster episode planning than dense RoboJEPA on RoboCasa.">고정 결합 임베딩 월드 모델(World Model) 기반 CEM 계획에서 소수 대표 후보만 직접 평가하고 나머지는 장면·기하 인지 가중으로 재구성하는 ProbeShare. RoboCasa 4개 과제에서 RoboJEPA 대비 계획 속도 43.8~128.9배.</div>
+    <div class="item-evidence"><div class="evidence-setting"><span class="i18n" data-ko="시뮬레이션" data-en="Simulation">시뮬레이션</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="결과" data-en="Result">결과</span></strong> <span class="i18n" data-ko="RoboCasa 4개 과제에서 RoboJEPA 대비 43.8~128.9배, 경쟁 기준선 대비 최소 14.2배 빠르며, 같은 시간 비교에서 평균 목표 진행도도 더 높다." data-en="Accelerates episode planning 43.8-128.9x over dense RoboJEPA and at least 14.2x over competitive baselines on four RoboCasa tasks, with greater mean goal progress in a matched-time comparison.">RoboCasa 4개 과제에서 RoboJEPA 대비 43.8~128.9배, 경쟁 기준선 대비 최소 14.2배 빠르며, 같은 시간 비교에서 평균 목표 진행도도 더 높다.</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="한계" data-en="Limitations">한계</span></strong> <span class="i18n" data-ko="시뮬레이션 결과뿐이다." data-en="Simulation only.">시뮬레이션 결과뿐이다.</span></div><a class="evidence-source" href="https://arxiv.org/abs/2611.24229" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="평가 근거" data-en="Evidence">평가 근거</span></a></div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-contribution">Model / Method</span><span class="taxonomy-chip taxonomy-platform">Cross-Platform</span><span class="taxonomy-chip taxonomy-tag">world model</span><span class="taxonomy-chip taxonomy-tag">planning</span><span class="taxonomy-chip taxonomy-tag">efficient inference</span></div>
+  </div>
+  <div class="item">
+    <div class="item-top">
+      <div class="item-title"><a href="https://arxiv.org/abs/2611.23578" target="_blank" rel="noopener">DOCK: Dual-Stream-Inspired Self-Supervised Object-Centric Representations Grounded in Robot Kinematics</a></div>
+      <div class="item-meta">
+        <span class="badge">arXiv Robotics</span>
+        <span class="item-date">2026-11-17</span>
+        <span class="stars" title="3/5: useful improvement, tool, dataset, benchmark, or practical application" aria-label="3/5: useful improvement, tool, dataset, benchmark, or practical application" tabindex="0"><span class="filled">★★★</span><span class="empty">☆☆</span></span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="고정 DINO·V-JEPA 특징 거리가 물체-목표 거리를 거의 반영하지 못함(순위상관 0.11 이하)을 보이고, 잡은 물체의 정기구학(Forward Kinematics)으로 지도한 물체 중심 표현 DOCK 제안. 계획 비용으로 21개 중 15개 과제 성공." data-en="Shows frozen DINO and V-JEPA feature distance barely tracks object-to-goal distance (rank correlation at most 0.11) and learns an object-centric representation supervised by the forward kinematics of grasped objects; as a planning cost it places the object in 15 of 21 tasks, matching a true-position oracle.">고정 DINO·V-JEPA 특징 거리가 물체-목표 거리를 거의 반영하지 못함(순위상관 0.11 이하)을 보이고, 잡은 물체의 정기구학(Forward Kinematics)으로 지도한 물체 중심 표현 DOCK 제안. 계획 비용으로 21개 중 15개 과제 성공.</div>
+    <div class="item-evidence"><div class="evidence-setting"><span class="i18n" data-ko="시뮬레이션" data-en="Simulation">시뮬레이션</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="결과" data-en="Result">결과</span></strong> <span class="i18n" data-ko="계획 비용으로 쓰면 시뮬레이션 주방 21개 과제 중 15개에서 물체를 목표에 놓아 실제 위치 오라클과 같고, 마스크 기하는 10개, 고정 특징 거리는 9개." data-en="As a planning cost it places the object in 15 of 21 simulated kitchen tasks, as many as an oracle reading the true object position, versus 10 for mask geometry and 9 for frozen feature distance.">계획 비용으로 쓰면 시뮬레이션 주방 21개 과제 중 15개에서 물체를 목표에 놓아 실제 위치 오라클과 같고, 마스크 기하는 10개, 고정 특징 거리는 9개.</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="한계" data-en="Limitations">한계</span></strong> <span class="i18n" data-ko="시뮬레이션 주방 장면에서만 학습·평가했다." data-en="Trained and evaluated in simulated kitchen scenes.">시뮬레이션 주방 장면에서만 학습·평가했다.</span></div><a class="evidence-source" href="https://arxiv.org/abs/2611.23578" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="평가 근거" data-en="Evidence">평가 근거</span></a></div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-contribution">Model / Method</span><span class="taxonomy-chip taxonomy-platform">Manipulator</span><span class="taxonomy-chip taxonomy-tag">planning</span><span class="taxonomy-chip taxonomy-tag">simulation</span></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <h2>🦿 Locomotion &amp; Whole-Body Control</h2>
+  </div>
+  <div class="item highlight">
+    <div class="item-top">
+      <div class="item-title"><a href="https://arxiv.org/abs/2611.24011" target="_blank" rel="noopener">WAM-Policy: World Action Models with On-Policy Distillation for Quadrupedal Loco-Manipulation</a></div>
+      <div class="item-meta">
+        <span class="badge">arXiv Computer Vision</span>
+        <span class="item-date">2026-11-19</span>
+        <span class="stars" title="4/5: meaningful technical innovation, major lab result, or strong code-backed paper" aria-label="4/5: meaningful technical innovation, major lab result, or strong code-backed paper" tabindex="0"><span class="filled">★★★★</span><span class="empty">☆</span></span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="팔 중심 월드 액션 모델(WAM)을 언어 조건 4족 로봇의 세 다리 보행·한 다리 조작(loco-manipulation)에 적응시키고 온폴리시·다중 교사 증류로 빠른 소수 스텝 정책을 만든 방법." data-en="WAM-Policy adapts an arm-centric world action model to language-conditioned three-legged quadruped loco-manipulation and distills it into a fast few-step student with on-policy and multi-teacher distillation.">팔 중심 월드 액션 모델(WAM)을 언어 조건 4족 로봇의 세 다리 보행·한 다리 조작(loco-manipulation)에 적응시키고 온폴리시·다중 교사 증류로 빠른 소수 스텝 정책을 만든 방법.</div>
+    <div class="item-evidence"><div class="evidence-setting"><span class="i18n" data-ko="실물 로봇 + 시뮬레이션" data-en="Real robot + simulation">실물 로봇 + 시뮬레이션</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="결과" data-en="Result">결과</span></strong> <span class="i18n" data-ko="QLM-Bench 10개 과제에서 전이 정책 77.0%, 증류 학생 76.7%(샘플링 14배 빠름), RL·다중 교사 병합 후 85.0%. Unitree Go2 Air 실제 배포." data-en="On ten simulated QLM-Bench tasks the transferred policy reaches 77.0%, the distilled student keeps 76.7% while sampling 14x faster, and RL plus multi-teacher merging lifts it to 85.0%; deployed on a Unitree Go2 Air.">QLM-Bench 10개 과제에서 전이 정책 77.0%, 증류 학생 76.7%(샘플링 14배 빠름), RL·다중 교사 병합 후 85.0%. Unitree Go2 Air 실제 배포.</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="한계" data-en="Limitations">한계</span></strong> <span class="i18n" data-ko="실제 로봇 배포 성능은 수치화되지 않았다." data-en="Real-robot deployment is not quantified.">실제 로봇 배포 성능은 수치화되지 않았다.</span></div><a class="evidence-source" href="https://arxiv.org/abs/2611.24011" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="평가 근거" data-en="Evidence">평가 근거</span></a></div>
+    <div class="item-artifacts"><a class="artifact-link" href="https://github.com/AIGeeksGroup/WAM-Policy" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="코드" data-en="Code">코드</span></a></div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-contribution">Model / Method</span><span class="taxonomy-chip taxonomy-platform">Legged</span><span class="taxonomy-chip taxonomy-tag">world model</span><span class="taxonomy-chip taxonomy-tag">locomotion</span><span class="taxonomy-chip taxonomy-tag">open source</span><span class="taxonomy-chip taxonomy-tag">real robot</span></div>
+  </div>
+  <div class="item">
+    <div class="item-top">
+      <div class="item-title"><a href="https://arxiv.org/abs/2611.23102" target="_blank" rel="noopener">CADENCE: Learning Acyclic Gaits for Model-Based Quadruped Locomotion</a></div>
+      <div class="item-meta">
+        <span class="badge">arXiv Robotics</span>
+        <span class="item-date">2026-11-17</span>
+        <span class="stars" title="3/5: useful improvement, tool, dataset, benchmark, or practical application" aria-label="3/5: useful improvement, tool, dataset, benchmark, or practical application" tabindex="0"><span class="filled">★★★</span><span class="empty">☆☆</span></span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="볼록 MPC 위에서 40 ms마다 최대 65개 이산 선택지 중 다음 발 디딤을 고르는 강화학습 스텝 계획기로, 보행 스케줄·보행 보상 없이 비주기적 보행(Acyclic Gait)을 학습. 26~49% 공백 지형 성공률 85.1%(OCS2-Trot 67.8%)." data-en="RL step planner that picks one of at most 65 discrete step choices every 40 ms on top of convex MPC, with no gait schedule or gait reward, and learns an acyclic quadruped gait; run frozen on OCS2 nonlinear MPC it succeeds 85.1% on 26-49% void terrain versus 67.8% for OCS2-Trot.">볼록 MPC 위에서 40 ms마다 최대 65개 이산 선택지 중 다음 발 디딤을 고르는 강화학습 스텝 계획기로, 보행 스케줄·보행 보상 없이 비주기적 보행(Acyclic Gait)을 학습. 26~49% 공백 지형 성공률 85.1%(OCS2-Trot 67.8%).</div>
+    <div class="item-evidence"><div class="evidence-setting"><span class="i18n" data-ko="시뮬레이션" data-en="Simulation">시뮬레이션</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="결과" data-en="Result">결과</span></strong> <span class="i18n" data-ko="공백 26~49% 시뮬레이션 지형에서 성공률 85.1%(시드 5개 평균), OCS2-Trot 67.8%, OCS2-Single 65.5%. 공백 49%에서는 72.9% 대 43.0%." data-en="Across simulated terrains with 26-49% voids it succeeds 85.1% (mean of five seeds) versus 67.8% for OCS2-Trot and 65.5% for OCS2-Single; at 49% voids 72.9% versus 43.0%.">공백 26~49% 시뮬레이션 지형에서 성공률 85.1%(시드 5개 평균), OCS2-Trot 67.8%, OCS2-Single 65.5%. 공백 49%에서는 72.9% 대 43.0%.</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="한계" data-en="Limitations">한계</span></strong> <span class="i18n" data-ko="시뮬레이션, 저속(0.1~0.2 m/s) 조건에 한정된다." data-en="Simulation only, at low speeds (0.1-0.2 m/s).">시뮬레이션, 저속(0.1~0.2 m/s) 조건에 한정된다.</span></div><a class="evidence-source" href="https://arxiv.org/abs/2611.23102" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="평가 근거" data-en="Evidence">평가 근거</span></a></div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-contribution">Model / Method</span><span class="taxonomy-chip taxonomy-platform">Legged</span><span class="taxonomy-chip taxonomy-tag">locomotion</span><span class="taxonomy-chip taxonomy-tag">RL</span><span class="taxonomy-chip taxonomy-tag">simulation</span></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <h2>🧭 Mobility, Navigation &amp; Autonomy</h2>
+  </div>
+  <div class="item highlight">
+    <div class="item-top">
+      <div class="item-title"><a href="https://arxiv.org/abs/2611.24155" target="_blank" rel="noopener">BEV-Diffusion: Camera-Only Traversability Navigation with BEV Memory and Efficient Cross-Robot Adaptation</a></div>
+      <div class="item-meta">
+        <span class="badge">arXiv Robotics</span>
+        <span class="item-date">2026-11-18</span>
+        <span class="stars" title="4/5: meaningful technical innovation, major lab result, or strong code-backed paper" aria-label="4/5: meaningful technical innovation, major lab result, or strong code-backed paper" tabindex="0"><span class="filled">★★★★</span><span class="empty">☆</span></span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="고정 DINOv2 백본, 소수 스텝 확산(Diffusion) 경유점 생성기, 미터 단위 BEV 메모리로 카메라만으로 주행가능성(Traversability) 지도·불확실성·경로를 한 네트워크에서 학습하는 BEV-Diffusion. 바퀴-다리 로봇이 처음 보는 120 m 경로의 96%를 개입 없이 주행." data-en="Camera-only navigation model that learns a BEV traversability map, its uncertainty and the path in one network from a frozen DINOv2 backbone, a few-step diffusion waypoint denoiser and a metric BEV memory; a wheeled-legged robot completed 96% of an unseen 120 m route without intervention.">고정 DINOv2 백본, 소수 스텝 확산(Diffusion) 경유점 생성기, 미터 단위 BEV 메모리로 카메라만으로 주행가능성(Traversability) 지도·불확실성·경로를 한 네트워크에서 학습하는 BEV-Diffusion. 바퀴-다리 로봇이 처음 보는 120 m 경로의 96%를 개입 없이 주행.</div>
+    <div class="item-evidence"><div class="evidence-setting"><span class="i18n" data-ko="실물 로봇" data-en="Real robot">실물 로봇</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="결과" data-en="Result">결과</span></strong> <span class="i18n" data-ko="처음 보는 안뜰에서 바퀴-다리 로봇이 120 m 경로의 96%를 무개입 주행(기준선 75~88%), 일몰 후에도 성공. 파라미터 약 3%만 재학습해 2.3분 만에 소형 4족 로봇에 적응, 미로형 함정에서 과제 진행도 67~100%." data-en="In an unseen courtyard a wheeled-legged robot completed 96% of a 120 m route without intervention (baselines 75-88%), also after sunset; retraining about 3% of parameters adapts it to a small legged robot in 2.3 min, which then escapes maze-like traps with 67-100% task progress.">처음 보는 안뜰에서 바퀴-다리 로봇이 120 m 경로의 96%를 무개입 주행(기준선 75~88%), 일몰 후에도 성공. 파라미터 약 3%만 재학습해 2.3분 만에 소형 4족 로봇에 적응, 미로형 함정에서 과제 진행도 67~100%.</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="한계" data-en="Limitations">한계</span></strong> <span class="i18n" data-ko="소수 장소의 경로 단위 시험이며 대규모 현장 배포는 보고되지 않았다." data-en="Route-level tests at a few sites; no large-scale field deployment is reported.">소수 장소의 경로 단위 시험이며 대규모 현장 배포는 보고되지 않았다.</span></div><a class="evidence-source" href="https://arxiv.org/abs/2611.24155" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="평가 근거" data-en="Evidence">평가 근거</span></a></div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-contribution">Model / Method</span><span class="taxonomy-chip taxonomy-platform">Legged</span><span class="taxonomy-chip taxonomy-tag">navigation</span><span class="taxonomy-chip taxonomy-tag">real robot</span></div>
+  </div>
+  <div class="item highlight">
+    <div class="item-top">
+      <div class="item-title"><a href="https://arxiv.org/abs/2611.22880" target="_blank" rel="noopener">Learning Agent-Centric Vision-Language-Action World Models for Autonomous Driving</a></div>
+      <div class="item-meta">
+        <span class="badge">arXiv Computer Vision</span>
+        <span class="item-date">2026-11-17</span>
+        <span class="stars" title="4/5: meaningful technical innovation, major lab result, or strong code-backed paper" aria-label="4/5: meaningful technical innovation, major lab result, or strong code-backed paper" tabindex="0"><span class="filled">★★★★</span><span class="empty">☆</span></span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="조밀한 픽셀 미래 대신, 주변 에이전트의 정체·3D 형상·움직임·상호작용에 연결된 이산 에이전트 중심 토큰으로 추론·계획하는 자율주행 VLA 월드 모델 AgentWorld 제안(NeurIPS 2026). 기하 접지(geometric grounding), 추론 지도 미세조정(SFT), 에이전트 지향 강화학습으로 학습하며 개루프·폐루프 계획 성능이 향상됐다." data-en="AgentWorld (NeurIPS 2026) is a driving VLA world model that reasons and plans over discrete agent-centric tokens grounded to surrounding agents&#x27; identity, 3D geometry, motion and interactions, instead of dense pixel futures. It is trained with geometric grounding, reasoning SFT and agent-oriented RL, and improves open- and closed-loop planning.">조밀한 픽셀 미래 대신, 주변 에이전트의 정체·3D 형상·움직임·상호작용에 연결된 이산 에이전트 중심 토큰으로 추론·계획하는 자율주행 VLA 월드 모델 AgentWorld 제안(NeurIPS 2026). 기하 접지(geometric grounding), 추론 지도 미세조정(SFT), 에이전트 지향 강화학습으로 학습하며 개루프·폐루프 계획 성능이 향상됐다.</div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-contribution">Model / Method</span><span class="taxonomy-chip taxonomy-platform">Autonomous Vehicle</span><span class="taxonomy-chip taxonomy-tag">VLA</span><span class="taxonomy-chip taxonomy-tag">world model</span><span class="taxonomy-chip taxonomy-tag">RL</span></div>
+  </div>
+  <div class="item">
+    <div class="item-top">
+      <div class="item-title"><a href="https://arxiv.org/abs/2611.21851" target="_blank" rel="noopener">AR-WAM: efficient streaming world-action modeling for autonomous driving</a></div>
+      <div class="item-meta">
+        <span class="badge">arXiv Robotics</span>
+        <span class="item-date">2026-11-16</span>
+        <span class="stars" title="3/5: useful improvement, tool, dataset, benchmark, or practical application" aria-label="3/5: useful improvement, tool, dataset, benchmark, or practical application" tabindex="0"><span class="filled">★★★</span><span class="empty">☆☆</span></span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="인과적 비디오 백본으로 시각 문맥을 점진 갱신하고, 반복적 영상 생성 대신 한 번의 순전파로 얻은 미래 특징으로 궤적을 생성한 뒤 강화학습으로 다듬는 스트리밍 월드 액션 모델(World Action Model). 전면 카메라 하나로 NAVSIM-v1 94.0 PDMS." data-en="Streaming world-action model for driving that updates a causal video backbone incrementally, conditions trajectory generation on single-pass future features instead of iterative video generation, and refines the policy with RL; reaches 94.0 PDMS on NAVSIM-v1 with a single front camera.">인과적 비디오 백본으로 시각 문맥을 점진 갱신하고, 반복적 영상 생성 대신 한 번의 순전파로 얻은 미래 특징으로 궤적을 생성한 뒤 강화학습으로 다듬는 스트리밍 월드 액션 모델(World Action Model). 전면 카메라 하나로 NAVSIM-v1 94.0 PDMS.</div>
+    <div class="item-evidence"><div class="evidence-setting"><span class="i18n" data-ko="시뮬레이션" data-en="Simulation">시뮬레이션</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="결과" data-en="Result">결과</span></strong> <span class="i18n" data-ko="전면 카메라 하나로 NAVSIM-v1에서 지도학습 후 91.5, 강화학습 후 94.0 PDMS를 기록해 비교한 종단간 월드 액션 모델을 능가하며 연속 주행 설정에서도 우위." data-en="With one front camera it scores 91.5 PDMS after supervised training and 94.0 after RL on NAVSIM-v1, outperforming the compared end-to-end world-action models, and stays ahead in a continuous-driving setting.">전면 카메라 하나로 NAVSIM-v1에서 지도학습 후 91.5, 강화학습 후 94.0 PDMS를 기록해 비교한 종단간 월드 액션 모델을 능가하며 연속 주행 설정에서도 우위.</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="한계" data-en="Limitations">한계</span></strong> <span class="i18n" data-ko="벤치마크 평가뿐이며 실차 시험은 보고되지 않았다." data-en="Benchmark evaluation only; no on-vehicle tests are reported.">벤치마크 평가뿐이며 실차 시험은 보고되지 않았다.</span></div><a class="evidence-source" href="https://arxiv.org/abs/2611.21851" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="평가 근거" data-en="Evidence">평가 근거</span></a></div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-contribution">Model / Method</span><span class="taxonomy-chip taxonomy-platform">Autonomous Vehicle</span><span class="taxonomy-chip taxonomy-tag">world model</span><span class="taxonomy-chip taxonomy-tag">RL</span></div>
+  </div>
+  <div class="item">
+    <div class="item-top">
+      <div class="item-title"><a href="https://arxiv.org/abs/2611.23894" target="_blank" rel="noopener">Navigating Robots from Unknown and Uncalibrated Exocentric Cameras via Map Estimation</a></div>
+      <div class="item-meta">
+        <span class="badge">arXiv Robotics</span>
+        <span class="item-date">2026-11-18</span>
+        <span class="stars" title="3/5: useful improvement, tool, dataset, benchmark, or practical application" aria-label="3/5: useful improvement, tool, dataset, benchmark, or practical application" tabindex="0"><span class="filled">★★★</span><span class="empty">☆☆</span></span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="자세·내부 파라미터를 모르는 벽·천장 외부 카메라(Exocentric Camera) 영상에서 교차 시점 트랜스포머로 로봇 중심 장애물 지도를 예측하고 PPO 정책으로 목표까지 주행하는 ROMUX. 실제 로봇에 제로샷 전이." data-en="ROMUX navigates a robot to point goals using wall- or ceiling-mounted cameras with unknown pose and intrinsics, predicting metric robot-centric obstacle maps with a cross-view transformer trained in simulation and driving a PPO policy on them; transfers zero-shot to a real robot.">자세·내부 파라미터를 모르는 벽·천장 외부 카메라(Exocentric Camera) 영상에서 교차 시점 트랜스포머로 로봇 중심 장애물 지도를 예측하고 PPO 정책으로 목표까지 주행하는 ROMUX. 실제 로봇에 제로샷 전이.</div>
+    <div class="item-evidence"><div class="evidence-setting"><span class="i18n" data-ko="실물 로봇 + 시뮬레이션" data-en="Real robot + simulation">실물 로봇 + 시뮬레이션</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="결과" data-en="Result">결과</span></strong> <span class="i18n" data-ko="에피소드마다 카메라를 무작위 배치해도 로봇 장착 카메라 PPO 정책과 같은 성공률을 보이고, 단일·다중 부분 시야 카메라에서 동작하며 여러 방 배치에서 실제 로봇에 제로샷 전이." data-en="With cameras randomized per episode it matches the success of a PPO policy using a robot-mounted camera, works with one or several partial-view cameras, and transfers zero-shot to a real robot across room layouts and camera placements.">에피소드마다 카메라를 무작위 배치해도 로봇 장착 카메라 PPO 정책과 같은 성공률을 보이고, 단일·다중 부분 시야 카메라에서 동작하며 여러 방 배치에서 실제 로봇에 제로샷 전이.</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="한계" data-en="Limitations">한계</span></strong> <span class="i18n" data-ko="실내 점 목표 내비게이션이며 실제 로봇 결과는 초록에서 수치화되지 않았다." data-en="Indoor point-goal navigation; real-robot results are not quantified in the abstract.">실내 점 목표 내비게이션이며 실제 로봇 결과는 초록에서 수치화되지 않았다.</span></div><a class="evidence-source" href="https://arxiv.org/abs/2611.23894" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="평가 근거" data-en="Evidence">평가 근거</span></a></div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-contribution">Model / Method</span><span class="taxonomy-chip taxonomy-platform">Ground Mobile</span><span class="taxonomy-chip taxonomy-tag">navigation</span><span class="taxonomy-chip taxonomy-tag">sim2real</span><span class="taxonomy-chip taxonomy-tag">real robot</span></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <h2>🚁 Aerial, Field, Marine &amp; Multi-Robot</h2>
+  </div>
+  <div class="item highlight">
+    <div class="item-top">
+      <div class="item-title"><a href="https://arxiv.org/abs/2611.24077" target="_blank" rel="noopener">AeroRSI: Recursive Self-Improvement for Aerial Vision-Language Navigation</a></div>
+      <div class="item-meta">
+        <span class="badge">arXiv AI</span>
+        <span class="item-date">2026-11-19</span>
+        <span class="stars" title="4/5: meaningful technical innovation, major lab result, or strong code-backed paper" aria-label="4/5: meaningful technical innovation, major lab result, or strong code-backed paper" tabindex="0"><span class="filled">★★★★</span><span class="empty">☆</span></span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="실패 지점에서 후보 수정 행동을 계속 비행시켜 검증하고 증류하는 재귀적 자기개선(recursive self-improvement)으로 항공 시각-언어 내비게이션 정책을 매 라운드 개선." data-en="AeroRSI lets an aerial VLN policy improve from its own failures by verifying candidate repairs through continued flight and distilling them, renewing supervision each round.">실패 지점에서 후보 수정 행동을 계속 비행시켜 검증하고 증류하는 재귀적 자기개선(recursive self-improvement)으로 항공 시각-언어 내비게이션 정책을 매 라운드 개선.</div>
+    <div class="item-evidence"><div class="evidence-setting"><span class="i18n" data-ko="시뮬레이션" data-en="Simulation">시뮬레이션</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="결과" data-en="Result">결과</span></strong> <span class="i18n" data-ko="TravelUAV에서 3라운드 만에 2B 정책 성공률 46.4%→67.5%, 충돌 절반 감소, 추가 레이블·추론 비용 없이 기존 SOTA 대비 +10.6점." data-en="On TravelUAV three rounds raise a 2B policy&#x27;s success from 46.4% to 67.5%, halve collisions, and beat the prior state of the art by 10.6 points without extra labels or inference cost.">TravelUAV에서 3라운드 만에 2B 정책 성공률 46.4%→67.5%, 충돌 절반 감소, 추가 레이블·추론 비용 없이 기존 SOTA 대비 +10.6점.</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="한계" data-en="Limitations">한계</span></strong> <span class="i18n" data-ko="시뮬레이션 벤치마크 결과뿐이다." data-en="Simulation benchmark only.">시뮬레이션 벤치마크 결과뿐이다.</span></div><a class="evidence-source" href="https://arxiv.org/abs/2611.24077" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="평가 근거" data-en="Evidence">평가 근거</span></a></div>
+    <div class="item-artifacts"><a class="artifact-link" href="https://github.com/starsholic/AeroRSI" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="코드" data-en="Code">코드</span></a></div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-contribution">Model / Method</span><span class="taxonomy-chip taxonomy-platform">Aerial / Drone</span><span class="taxonomy-chip taxonomy-tag">navigation</span><span class="taxonomy-chip taxonomy-tag">VLA</span><span class="taxonomy-chip taxonomy-tag">open source</span><span class="taxonomy-chip taxonomy-tag">open weights</span></div>
+  </div>
+  <div class="item">
+    <div class="item-top">
+      <div class="item-title"><a href="https://arxiv.org/abs/2611.25373" target="_blank" rel="noopener">Differentiable Hydrodynamics for Whole-Body MPC of Underwater Robots</a></div>
+      <div class="item-meta">
+        <span class="badge">arXiv Robotics</span>
+        <span class="item-date">2026-11-19</span>
+        <span class="stars" title="3/5: useful improvement, tool, dataset, benchmark, or practical application" aria-label="3/5: useful improvement, tool, dataset, benchmark, or practical application" tabindex="0"><span class="filled">★★★</span><span class="empty">☆☆</span></span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="CFD로 식별한 부가 관성 행렬과 구면조화(Spherical Harmonic) 힘·모멘트 장을 결합한 미분 가능한 해석적 유체역학 모델로, 수중 이동체-매니퓰레이터의 추력기 힘과 관절 토크를 함께 최적화하는 전신 MPC(Whole-Body MPC) 구현." data-en="Differentiable analytical hydrodynamic model, combining spherical-harmonic force and moment fields with a CFD-identified added-inertia matrix and closed-form derivatives, that enables whole-body MPC jointly optimizing thruster forces and joint torques for underwater vehicle-manipulator systems.">CFD로 식별한 부가 관성 행렬과 구면조화(Spherical Harmonic) 힘·모멘트 장을 결합한 미분 가능한 해석적 유체역학 모델로, 수중 이동체-매니퓰레이터의 추력기 힘과 관절 토크를 함께 최적화하는 전신 MPC(Whole-Body MPC) 구현.</div>
+    <div class="item-evidence"><div class="evidence-setting"><span class="i18n" data-ko="시뮬레이션" data-en="Simulation">시뮬레이션</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="결과" data-en="Result">결과</span></strong> <span class="i18n" data-ko="별도 CFD 시험으로 주요 힘·모멘트 장과 부가 관성 응답을 검증했고, 해석적 야코비안이 중앙 유한차분보다 빠르며 독립 시뮬레이터 Stonefish에서 폐루프 전신 MPC를 시연." data-en="Held-out CFD tests validate the principal force and moment fields and the added-inertia response; analytical Jacobians evaluate faster than central finite differences, and closed-loop whole-body MPC runs in the independent Stonefish simulator.">별도 CFD 시험으로 주요 힘·모멘트 장과 부가 관성 응답을 검증했고, 해석적 야코비안이 중앙 유한차분보다 빠르며 독립 시뮬레이터 Stonefish에서 폐루프 전신 MPC를 시연.</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="한계" data-en="Limitations">한계</span></strong> <span class="i18n" data-ko="실제 수중 실험은 보고되지 않았다." data-en="No physical underwater experiments are reported.">실제 수중 실험은 보고되지 않았다.</span></div><a class="evidence-source" href="https://arxiv.org/abs/2611.25373" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="평가 근거" data-en="Evidence">평가 근거</span></a></div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-contribution">Model / Method</span><span class="taxonomy-chip taxonomy-platform">Marine</span><span class="taxonomy-chip taxonomy-tag">planning</span><span class="taxonomy-chip taxonomy-tag">simulation</span></div>
+  </div>
+  <div class="item">
+    <div class="item-top">
+      <div class="item-title"><a href="https://arxiv.org/abs/2611.21035" target="_blank" rel="noopener">FlowRow: Learning Navigation Behaviors in Agricultural Environments with Long-Horizon Goal-Conditioned Flow Matching Policies</a></div>
+      <div class="item-meta">
+        <span class="badge">arXiv Robotics</span>
+        <span class="item-date">2026-11-16</span>
+        <span class="stars" title="3/5: useful improvement, tool, dataset, benchmark, or practical application" aria-label="3/5: useful improvement, tool, dataset, benchmark, or practical application" tabindex="0"><span class="filled">★★★</span><span class="empty">☆☆</span></span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="장기 목표와 깊이 인지로 과수원·포도밭의 줄 내 주행·줄 전환·줄 간 이동을 SE(2) 경로로 생성하는 흐름 매칭(Flow Matching) 국소 계획기 FlowRow와 Isaac Sim 벤치마크 RowNavBench 제안. 성공률 87%(기준선 44%)." data-en="Flow-matching local planner that models diverse agricultural navigation behaviors (in-row driving, row turns and skips, inter-row traversal) as SE(2) paths from a long-horizon goal and depth, plus the 900-episode Isaac Sim RowNavBench; 87% success versus 44% for the strongest generative BC baseline.">장기 목표와 깊이 인지로 과수원·포도밭의 줄 내 주행·줄 전환·줄 간 이동을 SE(2) 경로로 생성하는 흐름 매칭(Flow Matching) 국소 계획기 FlowRow와 Isaac Sim 벤치마크 RowNavBench 제안. 성공률 87%(기준선 44%).</div>
+    <div class="item-evidence"><div class="evidence-setting"><span class="i18n" data-ko="시뮬레이션" data-en="Simulation">시뮬레이션</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="결과" data-en="Result">결과</span></strong> <span class="i18n" data-ko="포도밭·레몬·사과 과수원 900개 에피소드의 RowNavBench에서 87% 성공, 같은 시연으로 재학습한 최강 생성형 행동 복제 기준선은 44%." data-en="87% success on RowNavBench (900 episodes across grape vineyards and lemon and apple orchards) versus 44% for the strongest generative behavior-cloning baseline retrained on the same demonstrations.">포도밭·레몬·사과 과수원 900개 에피소드의 RowNavBench에서 87% 성공, 같은 시연으로 재학습한 최강 생성형 행동 복제 기준선은 44%.</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="한계" data-en="Limitations">한계</span></strong> <span class="i18n" data-ko="시뮬레이션 결과뿐이며 벤치마크·데이터·코드는 논문 채택 후 공개 예정이다." data-en="Simulation only; benchmark, data and code are promised upon acceptance.">시뮬레이션 결과뿐이며 벤치마크·데이터·코드는 논문 채택 후 공개 예정이다.</span></div><a class="evidence-source" href="https://arxiv.org/abs/2611.21035" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="평가 근거" data-en="Evidence">평가 근거</span></a></div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-contribution">Model / Method</span><span class="taxonomy-chip taxonomy-platform">Ground Mobile</span><span class="taxonomy-chip taxonomy-tag">navigation</span><span class="taxonomy-chip taxonomy-tag">benchmark</span><span class="taxonomy-chip taxonomy-tag">simulation</span></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <h2>📊 Data, Benchmarks, Simulation &amp; Tools</h2>
+  </div>
+  <div class="item highlight">
+    <div class="item-top">
+      <div class="item-title"><a href="https://arxiv.org/abs/2611.23855" target="_blank" rel="noopener">RoboBuilder: Agentic Robot Co-Design with Real-world Video Feedback in the Loop</a></div>
+      <div class="item-meta">
+        <span class="badge">arXiv AI</span>
+        <span class="item-date">2026-11-19</span>
+        <span class="stars" title="4/5: meaningful technical innovation, major lab result, or strong code-backed paper" aria-label="4/5: meaningful technical innovation, major lab result, or strong code-backed paper" tabindex="0"><span class="filled">★★★★</span><span class="empty">☆</span></span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="코딩 에이전트가 로봇 하드웨어와 프로그램을 공동 설계하고, 시뮬레이션을 통과한 설계를 실제로 제작·시험하며 실제 주행 영상 피드백을 받는 벤치마크." data-en="RoboBuilder benchmarks coding agents that co-design robot hardware and programs; every design passing simulation is physically built and tested, and agents can request measurements and videos of real runs.">코딩 에이전트가 로봇 하드웨어와 프로그램을 공동 설계하고, 시뮬레이션을 통과한 설계를 실제로 제작·시험하며 실제 주행 영상 피드백을 받는 벤치마크.</div>
+    <div class="item-evidence"><div class="evidence-setting"><span class="i18n" data-ko="실물 로봇 + 시뮬레이션" data-en="Real robot + simulation">실물 로봇 + 시뮬레이션</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="결과" data-en="Result">결과</span></strong> <span class="i18n" data-ko="프런티어 에이전트 4종, 시뮬레이션 16,427회, 실제 로봇 135대 실험에서 시뮬레이션 통과의 66%만 실제로 유지. 실패 영상 피드백으로 레벨 1·2 실패의 72% 제거." data-en="Across four frontier agents, 16,427 simulations and 135 physical robots, only 66% of simulated passes hold in the real world; showing an agent a video of its real failure removes 72% of level-1/2 failures.">프런티어 에이전트 4종, 시뮬레이션 16,427회, 실제 로봇 135대 실험에서 시뮬레이션 통과의 66%만 실제로 유지. 실패 영상 피드백으로 레벨 1·2 실패의 72% 제거.</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="한계" data-en="Limitations">한계</span></strong> <span class="i18n" data-ko="높은 난이도와 하나의 로봇으로 모든 장애물을 넘는 과제에서는 성능이 떨어진다." data-en="Agents falter at harder levels and on single-robot all-obstacle courses.">높은 난이도와 하나의 로봇으로 모든 장애물을 넘는 과제에서는 성능이 떨어진다.</span></div><a class="evidence-source" href="https://arxiv.org/abs/2611.23855" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="평가 근거" data-en="Evidence">평가 근거</span></a></div>
+    <div class="item-artifacts"><a class="artifact-link" href="https://github.com/ghadinehme/RoboBuilder" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="코드" data-en="Code">코드</span></a><a class="artifact-link" href="https://huggingface.co/datasets/DeCoDELab/RoboBuilder" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="데이터" data-en="Dataset">데이터</span></a></div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-contribution">Benchmark</span><span class="taxonomy-chip taxonomy-platform">Cross-Platform</span><span class="taxonomy-chip taxonomy-tag">real robot</span><span class="taxonomy-chip taxonomy-tag">open source</span><span class="taxonomy-chip taxonomy-tag">dataset</span></div>
+  </div>
+  <div class="item">
+    <div class="item-top">
+      <div class="item-title"><a href="https://arxiv.org/abs/2611.24731" target="_blank" rel="noopener">HandWorldBench: A Unified Benchmark for Hand-Centric World Models</a></div>
+      <div class="item-meta">
+        <span class="badge">arXiv Computer Vision</span>
+        <span class="item-date">2026-11-18</span>
+        <span class="stars" title="3/5: useful improvement, tool, dataset, benchmark, or practical application" aria-label="3/5: useful improvement, tool, dataset, benchmark, or practical application" tabindex="0"><span class="filled">★★★</span><span class="empty">☆☆</span></span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="사람 손·시뮬레이션·실제 덱스터러스 손(Dexterous Hand)에 걸쳐 손 중심 월드 모델을 6개 차원으로 평가하는 벤치마크와 2만 500개 1인칭 클립 코퍼스를 코드·데이터와 함께 공개. 11개 모델 평가 결과 손 자세 제어가 좋아도 물체 상태 일관성은 따라오지 않았다." data-en="Unified benchmark of 500 curated clips over seven task families, built from a 20,500-clip egocentric corpus, that scores hand-centric world models on human, simulated and real dexterous hands across six dimensions; benchmarking eleven models shows stronger hand-pose control does not yield coherent object-state evolution.">사람 손·시뮬레이션·실제 덱스터러스 손(Dexterous Hand)에 걸쳐 손 중심 월드 모델을 6개 차원으로 평가하는 벤치마크와 2만 500개 1인칭 클립 코퍼스를 코드·데이터와 함께 공개. 11개 모델 평가 결과 손 자세 제어가 좋아도 물체 상태 일관성은 따라오지 않았다.</div>
+    <div class="item-evidence"><div class="evidence-setting"><span class="i18n" data-ko="평가 해당 없음" data-en="Evaluation not applicable">평가 해당 없음</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="결과" data-en="Result">결과</span></strong> <span class="i18n" data-ko="11개 모델 평가에서 손 자세 제어가 강해도 물체 상태 변화·지속성·교차 구현체 강건성으로 이어지지 않았고, 일부 손 제어 특화 모델은 덱스터러스 손 과제에서 범용 영상 생성기보다 낮았다." data-en="Across eleven models, stronger hand-pose control does not consistently translate into coherent object-state evolution, persistence or cross-embodiment robustness, and several hand-control models trail general text/image-to-video generators on dexterous-hand tasks.">11개 모델 평가에서 손 자세 제어가 강해도 물체 상태 변화·지속성·교차 구현체 강건성으로 이어지지 않았고, 일부 손 제어 특화 모델은 덱스터러스 손 과제에서 범용 영상 생성기보다 낮았다.</span></div><a class="evidence-source" href="https://arxiv.org/abs/2611.24731" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="평가 근거" data-en="Evidence">평가 근거</span></a></div>
+    <div class="item-artifacts"><a class="artifact-link" href="https://arxiv.org/abs/2611.24731" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="논문" data-en="Paper">논문</span></a><a class="artifact-link" href="https://github.com/EmbodiedCity/HandWorldBench" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="코드" data-en="Code">코드</span></a><a class="artifact-link" href="https://huggingface.co/datasets/EmbodiedCity/HandWorldBench" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="데이터" data-en="Dataset">데이터</span></a></div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-contribution">Benchmark</span><span class="taxonomy-chip taxonomy-platform">Dexterous Hand</span><span class="taxonomy-chip taxonomy-tag">world model</span><span class="taxonomy-chip taxonomy-tag">open source</span><span class="taxonomy-chip taxonomy-tag">dataset</span></div>
+  </div>
+  <div class="item">
+    <div class="item-top">
+      <div class="item-title"><a href="https://arxiv.org/abs/2611.22367" target="_blank" rel="noopener">FailureGen: Scalable Robot Failure Data Generation with World Models</a></div>
+      <div class="item-meta">
+        <span class="badge">arXiv Robotics</span>
+        <span class="item-date">2026-11-17</span>
+        <span class="stars" title="3/5: useful improvement, tool, dataset, benchmark, or practical application" aria-label="3/5: useful improvement, tool, dataset, benchmark, or practical application" tabindex="0"><span class="filled">★★★</span><span class="empty">☆☆</span></span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="실제 성공·실패 실행으로 미세조정한 행동 조건 Cosmos 월드 모델(World Model)에 기록된 실패 동작을 다른 맥락으로 이식해, 시간 이벤트 주석이 달린 로봇 실패 영상을 생성하는 FailureGen. 실패 검출 AP 0.41→0.51." data-en="Generates synthetic robot-failure videos with temporal event annotations by fine-tuning an action-conditioned Cosmos world model on real successes and failures and transplanting recorded failure motions into compatible new contexts; a failure detector trained with the data improves AP from 0.41 to 0.51.">실제 성공·실패 실행으로 미세조정한 행동 조건 Cosmos 월드 모델(World Model)에 기록된 실패 동작을 다른 맥락으로 이식해, 시간 이벤트 주석이 달린 로봇 실패 영상을 생성하는 FailureGen. 실패 검출 AP 0.41→0.51.</div>
+    <div class="item-evidence"><div class="evidence-setting"><span class="i18n" data-ko="평가 환경 미보고" data-en="Evaluation setting not reported">평가 환경 미보고</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="결과" data-en="Result">결과</span></strong> <span class="i18n" data-ko="예비 비교에서 실제+생성 데이터로 학습한 시각 실패 검출기가 AP 0.51(실제 데이터만 0.41), 실패 구간 36개 중 33개 검출(기존 28개)." data-en="In a preliminary comparison a visual failure detector trained on real plus generated data reaches 0.51 AP versus 0.41 with real data alone, detecting 33 of 36 failure intervals versus 28.">예비 비교에서 실제+생성 데이터로 학습한 시각 실패 검출기가 AP 0.51(실제 데이터만 0.41), 실패 구간 36개 중 33개 검출(기존 28개).</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="한계" data-en="Limitations">한계</span></strong> <span class="i18n" data-ko="저자 스스로 두 구현에 대한 예비 비교라고 밝힌다." data-en="The authors describe the evaluation as a preliminary comparison over two implementations.">저자 스스로 두 구현에 대한 예비 비교라고 밝힌다.</span></div><a class="evidence-source" href="https://arxiv.org/abs/2611.22367" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="평가 근거" data-en="Evidence">평가 근거</span></a></div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-contribution">Model / Method</span><span class="taxonomy-chip taxonomy-platform">Cross-Platform</span><span class="taxonomy-chip taxonomy-tag">world model</span></div>
+  </div>
+  <div class="item">
+    <div class="item-top">
+      <div class="item-title"><a href="https://arxiv.org/abs/2611.18346" target="_blank" rel="noopener">VLAN: Vision-Language Accessible Navigation</a></div>
+      <div class="item-meta">
+        <span class="badge">arXiv AI</span>
+        <span class="item-date">2026-11-16</span>
+        <span class="stars" title="3/5: useful improvement, tool, dataset, benchmark, or practical application" aria-label="3/5: useful improvement, tool, dataset, benchmark, or practical application" tabindex="0"><span class="filled">★★★</span><span class="empty">☆☆</span></span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="1,000개 장면·2만 개 궤적에 휴머노이드·4족 로봇·장애인 사용자별 행동과 접근성 레이블을 제공해 내비게이션의 안전성과 사용자 제약 정합성을 평가하는 오픈 벤치마크 VLAN." data-en="VLAN is an open benchmark of 1,000 scenes and 20K trajectories with embodiment-specific actions and accessibility labels for humanoid, quadruped and impaired-human users, measuring safety and user-constraint alignment in navigation.">1,000개 장면·2만 개 궤적에 휴머노이드·4족 로봇·장애인 사용자별 행동과 접근성 레이블을 제공해 내비게이션의 안전성과 사용자 제약 정합성을 평가하는 오픈 벤치마크 VLAN.</div>
+    <div class="item-evidence"><div class="evidence-setting"><span class="i18n" data-ko="평가 해당 없음" data-en="Evaluation not applicable">평가 해당 없음</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="결과" data-en="Result">결과</span></strong> <span class="i18n" data-ko="평가한 VLM들이 사용자 프로필에 따라 장애물 관련성·경로 선택·안전 기준을 일관되게 바꾸지 못하는 경우가 많음." data-en="Benchmarked VLMs often fail to adapt obstacle relevance, path choice and safety criteria across user profiles.">평가한 VLM들이 사용자 프로필에 따라 장애물 관련성·경로 선택·안전 기준을 일관되게 바꾸지 못하는 경우가 많음.</span></div><a class="evidence-source" href="https://arxiv.org/abs/2611.18346" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="평가 근거" data-en="Evidence">평가 근거</span></a></div>
+    <div class="item-artifacts"><a class="artifact-link" href="https://github.com/InSAI-Lab/VLAN" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="코드" data-en="Code">코드</span></a></div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-contribution">Benchmark</span><span class="taxonomy-chip taxonomy-platform">Cross-Platform</span><span class="taxonomy-chip taxonomy-tag">open source</span><span class="taxonomy-chip taxonomy-tag">dataset</span><span class="taxonomy-chip taxonomy-tag">navigation</span></div>
+  </div>
+  <div class="item">
+    <div class="item-top">
+      <div class="item-title"><a href="https://arxiv.org/abs/2611.17720" target="_blank" rel="noopener">Ego2Flow: Benchmarking the Traffic-System Impact of Autonomous Driving on Maps Distilled from Real-World Roads</a></div>
+      <div class="item-meta">
+        <span class="badge">arXiv Computer Vision</span>
+        <span class="item-date">2026-11-16</span>
+        <span class="stars" title="3/5: useful improvement, tool, dataset, benchmark, or practical application" aria-label="3/5: useful improvement, tool, dataset, benchmark, or practical application" tabindex="0"><span class="filled">★★★</span><span class="empty">☆☆</span></span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="Argoverse 2 도시에서 증류한 공개 CARLA 지도 6종 위에서 종단간(End-to-End) 자율주행 정책이 교통 효율·안전·안정성·에너지에 미치는 시스템 영향을 평가하는 폐루프 벤치마크 Ego2Flow." data-en="Ego2Flow is a closed-loop benchmark that measures how end-to-end driving policies affect traffic efficiency, safety, stability and energy, on six public CARLA maps distilled from Argoverse 2 cities.">Argoverse 2 도시에서 증류한 공개 CARLA 지도 6종 위에서 종단간(End-to-End) 자율주행 정책이 교통 효율·안전·안정성·에너지에 미치는 시스템 영향을 평가하는 폐루프 벤치마크 Ego2Flow.</div>
+    <div class="item-evidence"><div class="evidence-setting"><span class="i18n" data-ko="시뮬레이션" data-en="Simulation">시뮬레이션</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="결과" data-en="Result">결과</span></strong> <span class="i18n" data-ko="지도 증류 방식이 비교한 구축 방법 중 실제·시뮬레이션 관측 쌍의 계획 출력 간 변위 오차가 가장 낮음." data-en="Its map distillation gives the lowest displacement error between planning outputs from paired real and simulated observations among compared construction methods.">지도 증류 방식이 비교한 구축 방법 중 실제·시뮬레이션 관측 쌍의 계획 출력 간 변위 오차가 가장 낮음.</span></div><a class="evidence-source" href="https://arxiv.org/abs/2611.17720" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="평가 근거" data-en="Evidence">평가 근거</span></a></div>
+    <div class="item-artifacts"><a class="artifact-link" href="https://github.com/Fisher-007/Ego2Flow" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="코드" data-en="Code">코드</span></a></div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-contribution">Benchmark</span><span class="taxonomy-chip taxonomy-platform">Autonomous Vehicle</span><span class="taxonomy-chip taxonomy-tag">open source</span><span class="taxonomy-chip taxonomy-tag">simulation</span></div>
+  </div>
+  <div class="item">
+    <div class="item-top">
+      <div class="item-title"><a href="https://arxiv.org/abs/2611.24499" target="_blank" rel="noopener">Single-Controller Teleoperation and Multimodal Dataset Generation for a Mobile Manipulator</a></div>
+      <div class="item-meta">
+        <span class="badge">arXiv Robotics</span>
+        <span class="item-date">2026-11-18</span>
+        <span class="stars" title="2/5: niche but worth tracking for the relevant subfield" aria-label="2/5: niche but worth tracking for the relevant subfield" tabindex="0"><span class="filled">★★</span><span class="empty">☆☆☆</span></span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="Clearpath Dingo-O 이동 베이스와 Kinova Gen3 Lite 팔을 컨트롤러 하나로 원격조작(Teleoperation)·기록하고, ROS 파이프라인으로 영상 품질 필터링·시간 동기화·Zarr 내보내기까지 자동화한 이동 매니퓰레이터 데이터 수집 시스템." data-en="Integrated teleoperation and data pipeline for a Clearpath Dingo-O base with a Kinova Gen3 Lite arm: one controller drives base, arm and recording, and a ROS pipeline filters image quality, synchronizes streams and exports machine-learning-ready Zarr datasets.">Clearpath Dingo-O 이동 베이스와 Kinova Gen3 Lite 팔을 컨트롤러 하나로 원격조작(Teleoperation)·기록하고, ROS 파이프라인으로 영상 품질 필터링·시간 동기화·Zarr 내보내기까지 자동화한 이동 매니퓰레이터 데이터 수집 시스템.</div>
+    <div class="item-evidence"><div class="evidence-setting"><span class="i18n" data-ko="실물 로봇" data-en="Real robot">실물 로봇</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="결과" data-en="Result">결과</span></strong> <span class="i18n" data-ko="병 운반 집기·놓기 과제에서 통합 컨트롤러만으로 외부 명령 없이 수행·기록을 마쳤고, 파이프라인이 동기화된 데이터셋을 만들며 손상된 영상 프레임을 걸러냈다." data-en="On a bottle-transport pick-and-place task the unified controller supports complete execution and recording without external commands, and the pipeline produces synchronized datasets while flagging corrupted visual frames.">병 운반 집기·놓기 과제에서 통합 컨트롤러만으로 외부 명령 없이 수행·기록을 마쳤고, 파이프라인이 동기화된 데이터셋을 만들며 손상된 영상 프레임을 걸러냈다.</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="한계" data-en="Limitations">한계</span></strong> <span class="i18n" data-ko="짧은 단일 과제로만 검증했으며 초록에 코드 공개 언급이 없다." data-en="Validated on a single short task; the abstract does not state a code release.">짧은 단일 과제로만 검증했으며 초록에 코드 공개 언급이 없다.</span></div><a class="evidence-source" href="https://arxiv.org/abs/2611.24499" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="평가 근거" data-en="Evidence">평가 근거</span></a></div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-contribution">Software / Tool</span><span class="taxonomy-chip taxonomy-platform">Mobile Manipulator</span><span class="taxonomy-chip taxonomy-tag">teleoperation</span><span class="taxonomy-chip taxonomy-tag">real robot</span></div>
+  </div>
+  <div class="item">
+    <div class="item-top">
+      <div class="item-title"><a href="https://arxiv.org/abs/2611.26146" target="_blank" rel="noopener">A Practical Proprioceptive Data Collection Utility for the Unitree GO1</a></div>
+      <div class="item-meta">
+        <span class="badge">arXiv Robotics</span>
+        <span class="item-date">2026-11-19</span>
+        <span class="stars" title="2/5: niche but worth tracking for the relevant subfield" aria-label="2/5: niche but worth tracking for the relevant subfield" tabindex="0"><span class="filled">★★</span><span class="empty">☆☆☆</span></span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="ROS 없이 Unitree Go1의 관절 상태·IMU·발 힘 센서·자이로 데이터를 실시간 라벨링하며 기록하는 오픈소스(Open-Source) GUI 수집 도구. 51개 기록으로 수집 품질을 평가했다." data-en="Open-source GUI utility that records Unitree Go1 proprioceptive data (joint states, IMU, foot force and gyroscope) with real-time labeling and no ROS expertise, with acquisition-quality characterization over 51 recordings and a deliberately modest terrain-classification check.">ROS 없이 Unitree Go1의 관절 상태·IMU·발 힘 센서·자이로 데이터를 실시간 라벨링하며 기록하는 오픈소스(Open-Source) GUI 수집 도구. 51개 기록으로 수집 품질을 평가했다.</div>
+    <div class="item-evidence"><div class="evidence-setting"><span class="i18n" data-ko="실물 로봇" data-en="Real robot">실물 로봇</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="결과" data-en="Result">결과</span></strong> <span class="i18n" data-ko="51개 기록의 실제 샘플링 속도와 중복 샘플을 분석했고, 이 데이터로 학습한 TCN 지형 분류기는 10개 클래스 미학습 기록에서 약 38%(우연 수준 10%)." data-en="Characterizes achieved sampling rate and repeated samples over 51 recordings; a TCN terrain classifier trained on the data reaches about 38% on held-out recordings across ten classes (chance 10%).">51개 기록의 실제 샘플링 속도와 중복 샘플을 분석했고, 이 데이터로 학습한 TCN 지형 분류기는 10개 클래스 미학습 기록에서 약 38%(우연 수준 10%).</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="한계" data-en="Limitations">한계</span></strong> <span class="i18n" data-ko="저자들은 분류기 성능이 약하며 윈도 단위 분할 시 같은 측정이 약 99%로 부풀려진다고 밝힌다." data-en="The authors stress the classifier is weak and that window-level splits inflate the same measurement to about 99%.">저자들은 분류기 성능이 약하며 윈도 단위 분할 시 같은 측정이 약 99%로 부풀려진다고 밝힌다.</span></div><a class="evidence-source" href="https://arxiv.org/abs/2611.26146" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="평가 근거" data-en="Evidence">평가 근거</span></a></div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-contribution">Software / Tool</span><span class="taxonomy-chip taxonomy-platform">Legged</span><span class="taxonomy-chip taxonomy-tag">open source</span><span class="taxonomy-chip taxonomy-tag">real robot</span></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <h2>🛠 Hardware, Sensing, Deployment &amp; Safety</h2>
+  </div>
+  <div class="item highlight">
+    <div class="item-top">
+      <div class="item-title"><a href="https://arxiv.org/abs/2611.23589" target="_blank" rel="noopener">Recoverability, Not Invariance: Certified Safety for Robots at the Limits of Performance</a></div>
+      <div class="item-meta">
+        <span class="badge">arXiv Robotics</span>
+        <span class="item-date">2026-11-17</span>
+        <span class="stars" title="4/5: meaningful technical innovation, major lab result, or strong code-backed paper" aria-label="4/5: meaningful technical innovation, major lab result, or strong code-backed paper" tabindex="0"><span class="filled">★★★★</span><span class="empty">☆</span></span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="배포된 행동의 불변성(Invariance) 대신 신뢰 가능한 복구 모드로 다시 진입할 수 있는 능력을 수축 이론(Contraction Theory)으로 인증하는 복구가능성(Recoverability) 안전 개념 제안, 실물 크기 IndyNXT 자율 레이스카로 검증." data-en="Introduces recoverability, a contraction-theoretic safety certificate for a robot&#x27;s ability to re-engage a trusted recovery mode rather than the invariance of the deployed behavior, with a switching-time program in which feasibility alone guarantees safety; validated on a full-scale IndyNXT autonomous racecar in the rain.">배포된 행동의 불변성(Invariance) 대신 신뢰 가능한 복구 모드로 다시 진입할 수 있는 능력을 수축 이론(Contraction Theory)으로 인증하는 복구가능성(Recoverability) 안전 개념 제안, 실물 크기 IndyNXT 자율 레이스카로 검증.</div>
+    <div class="item-evidence"><div class="evidence-setting"><span class="i18n" data-ko="실물 로봇 + 시뮬레이션" data-en="Real robot + simulation">실물 로봇 + 시뮬레이션</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="결과" data-en="Result">결과</span></strong> <span class="i18n" data-ko="불확실한 장애물을 지나는 쿼드로터 시뮬레이션에서 불변성 기반 안전 필터를 능가하고, 빗속 접지 한계의 공격적 레이싱 라인에서 실물 IndyNXT 레이스카를 반복적으로 복구." data-en="Outperforms invariance-based safety filters in simulated quadrotor flight through uncertain obstacles, and repeatedly recovers a full-scale IndyNXT racecar from an aggressive raceline at the limits of handling in the rain.">불확실한 장애물을 지나는 쿼드로터 시뮬레이션에서 불변성 기반 안전 필터를 능가하고, 빗속 접지 한계의 공격적 레이싱 라인에서 실물 IndyNXT 레이스카를 반복적으로 복구.</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="한계" data-en="Limitations">한계</span></strong> <span class="i18n" data-ko="초록에 하드웨어 실험의 정량 지표가 없다." data-en="The abstract gives no quantitative hardware metrics.">초록에 하드웨어 실험의 정량 지표가 없다.</span></div><a class="evidence-source" href="https://arxiv.org/abs/2611.23589" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="평가 근거" data-en="Evidence">평가 근거</span></a></div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-contribution">Model / Method</span><span class="taxonomy-chip taxonomy-platform">Autonomous Vehicle</span><span class="taxonomy-chip taxonomy-tag">safety</span><span class="taxonomy-chip taxonomy-tag">real robot</span></div>
+  </div>
+  <div class="item highlight">
+    <div class="item-top">
+      <div class="item-title"><a href="https://arxiv.org/abs/2611.22736" target="_blank" rel="noopener">RefCloth: Transferable Adversarial Tablecloths for Vision-Language-Action Models</a></div>
+      <div class="item-meta">
+        <span class="badge">arXiv Computer Vision</span>
+        <span class="item-date">2026-11-17</span>
+        <span class="stars" title="4/5: meaningful technical innovation, major lab result, or strong code-backed paper" aria-label="4/5: meaningful technical innovation, major lab result, or strong code-backed paper" tabindex="0"><span class="filled">★★★★</span><span class="empty">☆</span></span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="고정된 VLA를 상대로 지속적인 적대적 식탁보 텍스처(adversarial tablecloth) 하나를 최적화해 다른 과제·모델에 제로샷으로 전이하는 RefCloth 제안. OpenVLA-OFT로 최적화한 식탁보가 LIBERO 4개 스위트에서 π0와 π0.5의 성공률을 각각 62.5%p, 43.75%p 떨어뜨렸으며, 손목 카메라 노출이 하락의 주원인이었다." data-en="RefCloth optimizes one persistent adversarial tablecloth texture against a frozen VLA and transfers it zero-shot across tasks and models. Optimized on OpenVLA-OFT, it cuts π0 and π0.5 success by 62.5 and 43.75 points across four LIBERO suites, and wrist-camera exposure drives most of the drop.">고정된 VLA를 상대로 지속적인 적대적 식탁보 텍스처(adversarial tablecloth) 하나를 최적화해 다른 과제·모델에 제로샷으로 전이하는 RefCloth 제안. OpenVLA-OFT로 최적화한 식탁보가 LIBERO 4개 스위트에서 π0와 π0.5의 성공률을 각각 62.5%p, 43.75%p 떨어뜨렸으며, 손목 카메라 노출이 하락의 주원인이었다.</div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-contribution">Model / Method</span><span class="taxonomy-chip taxonomy-platform">Manipulator</span><span class="taxonomy-chip taxonomy-tag">VLA</span><span class="taxonomy-chip taxonomy-tag">safety</span><span class="taxonomy-chip taxonomy-tag">simulation</span></div>
+  </div>
+  <div class="item highlight">
+    <div class="item-top">
+      <div class="item-title"><a href="https://arxiv.org/abs/2611.19332" target="_blank" rel="noopener">NI-ACT: A Neural Intent Interface for Brain-Embodied Manipulation</a></div>
+      <div class="item-meta">
+        <span class="badge">arXiv AI</span>
+        <span class="item-date">2026-11-17</span>
+        <span class="stars" title="4/5: meaningful technical innovation, major lab result, or strong code-backed paper" aria-label="4/5: meaningful technical innovation, major lab result, or strong code-backed paper" tabindex="0"><span class="filled">★★★★</span><span class="empty">☆</span></span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="짧은 피질 내 운동 신호를 한 번 읽어 지속적 의도 토큰(Intent Token)으로 시각운동 파지 정책에 조건화해, 뇌는 목표만 지정하고 정책이 지각-행동 루프를 닫는 뇌-로봇 조작 프레임워크." data-en="NI-ACT reads a brief intracortical motor signal once as a persistent intent token that conditions a visuomotor grasping policy, so the brain specifies the goal while the policy closes the perception-action loop.">짧은 피질 내 운동 신호를 한 번 읽어 지속적 의도 토큰(Intent Token)으로 시각운동 파지 정책에 조건화해, 뇌는 목표만 지정하고 정책이 지각-행동 루프를 닫는 뇌-로봇 조작 프레임워크.</div>
+    <div class="item-evidence"><div class="evidence-setting"><span class="i18n" data-ko="평가 환경 미보고" data-en="Evaluation setting not reported">평가 환경 미보고</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="결과" data-en="Result">결과</span></strong> <span class="i18n" data-ko="집단 신경 잠재표현 전체를 의도 토큰으로 넣어 미학습 장면 132개에서 파지 완료율 69%→81%, 전운동피질(PMd) 의도가 M1보다 높음(77% 대 53%)." data-en="Passing the full population latent as an intent token raised grasp completion from 69% to 81% over 132 held-out scenes; premotor intent completed more grasps than M1 intent (77% vs 53%).">집단 신경 잠재표현 전체를 의도 토큰으로 넣어 미학습 장면 132개에서 파지 완료율 69%→81%, 전운동피질(PMd) 의도가 M1보다 높음(77% 대 53%).</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="한계" data-en="Limitations">한계</span></strong> <span class="i18n" data-ko="일부 비교는 단일 세션 결과이며 실제 로봇팔 실행 여부가 초록에 명시되지 않음." data-en="Single-session comparisons; the abstract does not state whether grasps ran on a physical arm.">일부 비교는 단일 세션 결과이며 실제 로봇팔 실행 여부가 초록에 명시되지 않음.</span></div><a class="evidence-source" href="https://arxiv.org/abs/2611.19332" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="평가 근거" data-en="Evidence">평가 근거</span></a></div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-contribution">Model / Method</span><span class="taxonomy-chip taxonomy-platform">Manipulator</span><span class="taxonomy-chip taxonomy-tag">HRI</span></div>
+  </div>
+  <div class="item">
+    <div class="item-top">
+      <div class="item-title"><a href="https://arxiv.org/abs/2611.24494" target="_blank" rel="noopener">RECLAIM: Robot-Vision-Informed Adversarial Patch Defense via Embodied Attention Feedback</a></div>
+      <div class="item-meta">
+        <span class="badge">arXiv Robotics</span>
+        <span class="item-date">2026-11-18</span>
+        <span class="stars" title="3/5: useful improvement, tool, dataset, benchmark, or practical application" aria-label="3/5: useful improvement, tool, dataset, benchmark, or practical application" tabindex="0"><span class="filled">★★★</span><span class="empty">☆☆</span></span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="고정된 VLA 자신의 어텐션(Attention) 반응과 로봇 기하 정보로 적대적 패치(Adversarial Patch)를 찾아 정화하는 학습 불필요 추론 시점 방어 RECLAIM. 공격 하 LIBERO-Object 성공률 0%→70.0%." data-en="Training-free inference-time defense that uses a frozen VLA&#x27;s own attention response to local edits, together with robot geometry, to localize and purify adversarial patches during closed-loop manipulation; raises LIBERO-Object success under attack from 0% to 70.0%.">고정된 VLA 자신의 어텐션(Attention) 반응과 로봇 기하 정보로 적대적 패치(Adversarial Patch)를 찾아 정화하는 학습 불필요 추론 시점 방어 RECLAIM. 공격 하 LIBERO-Object 성공률 0%→70.0%.</div>
+    <div class="item-evidence"><div class="evidence-setting"><span class="i18n" data-ko="시뮬레이션" data-en="Simulation">시뮬레이션</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="결과" data-en="Result">결과</span></strong> <span class="i18n" data-ko="4가지 공격 기법의 패치에 대해 평가 과제의 95%에서 1회 이상 성공, LIBERO-Object 성공률 0%→70.0%, 제어 스텝당 평균 결정 시간 548.9 ms." data-en="Against patches from four attack methods it succeeds in at least one rollout on 95% of evaluated tasks and lifts LIBERO-Object success from 0% to 70.0%, at 548.9 ms mean decision time per control step.">4가지 공격 기법의 패치에 대해 평가 과제의 95%에서 1회 이상 성공, LIBERO-Object 성공률 0%→70.0%, 제어 스텝당 평균 결정 시간 548.9 ms.</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="한계" data-en="Limitations">한계</span></strong> <span class="i18n" data-ko="제어 스텝당 약 0.5초가 추가되며 시뮬레이션 과제 스위트에서 평가했다." data-en="Adds about half a second per control step; evaluated on simulated task suites.">제어 스텝당 약 0.5초가 추가되며 시뮬레이션 과제 스위트에서 평가했다.</span></div><a class="evidence-source" href="https://arxiv.org/abs/2611.24494" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="평가 근거" data-en="Evidence">평가 근거</span></a></div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-contribution">Model / Method</span><span class="taxonomy-chip taxonomy-platform">Manipulator</span><span class="taxonomy-chip taxonomy-tag">VLA</span><span class="taxonomy-chip taxonomy-tag">safety</span><span class="taxonomy-chip taxonomy-tag">simulation</span></div>
+  </div>
+  <div class="item">
+    <div class="item-top">
+      <div class="item-title"><a href="https://arxiv.org/abs/2611.23714" target="_blank" rel="noopener">ExecGap: Exploiting Command-Execution Gap for Patch Attacks on Vision-Language-Action Models</a></div>
+      <div class="item-meta">
+        <span class="badge">arXiv Robotics</span>
+        <span class="item-date">2026-11-18</span>
+        <span class="stars" title="3/5: useful improvement, tool, dataset, benchmark, or practical application" aria-label="3/5: useful improvement, tool, dataset, benchmark, or practical application" tabindex="0"><span class="filled">★★★</span><span class="empty">☆☆</span></span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="기구학적 비효율·약한 구동 방향으로 VLA 명령을 유도해 명령-실행 간극(Command-Execution Gap)을 노리는 적대적 패치 공격 ExecGap. 여러 VLA 시뮬레이션과 실제 로봇에서 실행 저하 확인(CoRL 2026)." data-en="Adversarial patch attack that biases VLA task-space commands toward low-executability directions estimated from kinematic inefficiency and weak actuation, exposing embodiment-specific execution failures; validated across several VLA policies in simulation and on physical robots (CoRL 2026).">기구학적 비효율·약한 구동 방향으로 VLA 명령을 유도해 명령-실행 간극(Command-Execution Gap)을 노리는 적대적 패치 공격 ExecGap. 여러 VLA 시뮬레이션과 실제 로봇에서 실행 저하 확인(CoRL 2026).</div>
+    <div class="item-evidence"><div class="evidence-setting"><span class="i18n" data-ko="실물 로봇 + 시뮬레이션" data-en="Real robot + simulation">실물 로봇 + 시뮬레이션</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="결과" data-en="Result">결과</span></strong> <span class="i18n" data-ko="여러 VLA 정책 시뮬레이션에서 기존 패치 공격보다 큰 명령-실행 불일치와 실행 저하를 유발하고, 실제 로봇 실험으로 배치된 패치의 효과를 확인." data-en="Induces larger command-execution mismatch and weaker realized execution than existing patch attacks across multiple VLA policies in simulation; real-robot tests confirm the deployed patch degrades execution.">여러 VLA 정책 시뮬레이션에서 기존 패치 공격보다 큰 명령-실행 불일치와 실행 저하를 유발하고, 실제 로봇 실험으로 배치된 패치의 효과를 확인.</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="한계" data-en="Limitations">한계</span></strong> <span class="i18n" data-ko="초록에 정량적 공격 성공률이 없다." data-en="The abstract reports no quantitative attack success rates.">초록에 정량적 공격 성공률이 없다.</span></div><a class="evidence-source" href="https://arxiv.org/abs/2611.23714" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="평가 근거" data-en="Evidence">평가 근거</span></a></div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-contribution">Model / Method</span><span class="taxonomy-chip taxonomy-platform">Manipulator</span><span class="taxonomy-chip taxonomy-tag">VLA</span><span class="taxonomy-chip taxonomy-tag">safety</span><span class="taxonomy-chip taxonomy-tag">real robot</span></div>
+  </div>
+  <div class="item">
+    <div class="item-top">
+      <div class="item-title"><a href="https://arxiv.org/abs/2611.24279" target="_blank" rel="noopener">QDD-MM: A Simple and Compact Open-Source Muscle Module with Quasi-Direct-Drive Motor for Tendon-driven Robots</a></div>
+      <div class="item-meta">
+        <span class="badge">arXiv Robotics</span>
+        <span class="item-date">2026-11-18</span>
+        <span class="stars" title="3/5: useful improvement, tool, dataset, benchmark, or practical application" aria-label="3/5: useful improvement, tool, dataset, benchmark, or practical application" tabindex="0"><span class="filled">★★★</span><span class="empty">☆☆</span></span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="준직접구동(Quasi-Direct-Drive) 모터로 별도 힘 센서 없이 높은 역구동성(Backdrivability)과 빠른 구동을 얻는 오픈소스 힘줄 구동(Tendon-Driven) 근육 모듈 QDD-MM. 부분 근골격 휴머노이드까지 제작해 검증(Humanoids 2026)." data-en="Open-source tendon-driven muscle module built on a quasi-direct-drive motor that removes dedicated force sensing while giving higher backdrivability and faster actuation, supports multi-direction wire routing and doubles as structure; used to build muscle-driven joints and a partial musculoskeletal humanoid (Humanoids 2026).">준직접구동(Quasi-Direct-Drive) 모터로 별도 힘 센서 없이 높은 역구동성(Backdrivability)과 빠른 구동을 얻는 오픈소스 힘줄 구동(Tendon-Driven) 근육 모듈 QDD-MM. 부분 근골격 휴머노이드까지 제작해 검증(Humanoids 2026).</div>
+    <div class="item-evidence"><div class="evidence-setting"><span class="i18n" data-ko="실물 로봇" data-en="Real robot">실물 로봇</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="결과" data-en="Result">결과</span></strong> <span class="i18n" data-ko="근육 2~3개의 1관절 로봇과 부분 근골격 휴머노이드를 제작해 하드웨어에서 모듈의 유효성을 확인." data-en="The module was used to build one-joint robots with two or three muscles and a partial musculoskeletal humanoid, verifying its effectiveness on hardware.">근육 2~3개의 1관절 로봇과 부분 근골격 휴머노이드를 제작해 하드웨어에서 모듈의 유효성을 확인.</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="한계" data-en="Limitations">한계</span></strong> <span class="i18n" data-ko="초록에 토크·속도·내구성의 정량 수치가 없다." data-en="The abstract gives no quantitative torque, speed or durability figures.">초록에 토크·속도·내구성의 정량 수치가 없다.</span></div><a class="evidence-source" href="https://arxiv.org/abs/2611.24279" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="평가 근거" data-en="Evidence">평가 근거</span></a></div>
+    <div class="item-artifacts"><a class="artifact-link" href="https://github.com/haraduka/qddmm" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="코드" data-en="Code">코드</span></a></div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-contribution">System / Hardware</span><span class="taxonomy-chip taxonomy-platform">Humanoid</span><span class="taxonomy-chip taxonomy-tag">open source</span><span class="taxonomy-chip taxonomy-tag">real robot</span></div>
+  </div>
+</div>
+
+<div class="section radar-section">
+  <div class="section-header">
+    <h2>🔭 Frontier AI</h2>
+  </div>
+    <p class="section-description i18n" data-ko="언어 모델에 국한하지 않은 범용 파운데이션 모델의 주요 신규 공개" data-en="Major new releases of broadly reusable foundation models, not limited to language models">언어 모델에 국한하지 않은 범용 파운데이션 모델의 주요 신규 공개</p>
+  <div class="item highlight radar-item">
+    <div class="item-top">
+      <div class="item-title"><a href="https://deepmind.google/blog/introducing-gemini-4-neon" target="_blank" rel="noopener">Introducing Gemini 4 Neon</a></div>
+      <div class="item-meta">
+        <span class="badge">Google DeepMind</span>
+        <span class="item-date">2026-11-18</span>
+        <span class="radar-tier radar-tier-major" title="Major: significant new model or substantial update in an established family" aria-label="Major: significant new model or substantial update in an established family" tabindex="0">Major</span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="Gemini 4 라인업에서 Carbon과 Hydrogen 사이의 중간 등급 모델로, 문서·이미지·오디오·비디오 입력과 100만 토큰 컨텍스트를 지원하며 2026-11-18부터 Gemini API 유료 티어·AI Studio·Gemini 앱에 공개(Public API Release)." data-en="Google&#x27;s mid-tier Gemini 4 model, positioned between Carbon and Hydrogen to balance depth and efficiency, with 1M-token context over text, documents, images, audio and video; released 2026-11-18 on the Gemini API paid tier, AI Studio and the Gemini app with a published model card.">Gemini 4 라인업에서 Carbon과 Hydrogen 사이의 중간 등급 모델로, 문서·이미지·오디오·비디오 입력과 100만 토큰 컨텍스트를 지원하며 2026-11-18부터 Gemini API 유료 티어·AI Studio·Gemini 앱에 공개(Public API Release).</div>
+    <div class="item-evidence"><div class="evidence-setting"><span class="i18n" data-ko="평가 해당 없음" data-en="Evaluation not applicable">평가 해당 없음</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="결과" data-en="Result">결과</span></strong> <span class="i18n" data-ko="Google 발표 기준 Artificial Analysis Intelligence Index 61(전체 3위), Coding Agent Index 58.6(1위)." data-en="Google reports 61 on the Artificial Analysis Intelligence Index (#3 overall) and 58.6 on the Artificial Analysis Coding Agent Index (#1).">Google 발표 기준 Artificial Analysis Intelligence Index 61(전체 3위), Coding Agent Index 58.6(1위).</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="한계" data-en="Limitations">한계</span></strong> <span class="i18n" data-ko="가중치는 비공개이며 벤치마크 수치는 모두 제조사 발표치다." data-en="Closed weights; all benchmark figures are vendor-reported.">가중치는 비공개이며 벤치마크 수치는 모두 제조사 발표치다.</span></div><a class="evidence-source" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="평가 근거" data-en="Evidence">평가 근거</span></a></div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-domain">Multimodal · Omni</span><span class="taxonomy-chip taxonomy-event">Public API</span><span class="taxonomy-chip taxonomy-contribution">Model / Method</span><span class="taxonomy-chip taxonomy-tag">foundation model</span></div>
+  </div>
+  <div class="item highlight radar-item">
+    <div class="item-top">
+      <div class="item-title"><a href="https://huggingface.co/nvidia/Nemotron-Labs-Sigma-8B" target="_blank" rel="noopener">Nemotron-Labs-Sigma-8B</a></div>
+      <div class="item-meta">
+        <span class="badge">NVIDIA</span>
+        <span class="item-date">2026-11-12</span>
+        <span class="radar-tier radar-tier-notable" title="Notable: smaller specialized or efficiency-oriented reusable model" aria-label="Notable: smaller specialized or efficiency-oriented reusable model" tabindex="0">Notable</span>
+      </div>
+    </div>
+    <div class="item-summary i18n" data-ko="16차원 연속 토큰 임베딩 공간에서 잡음을 제거하며 64토큰 블록을 병렬 디코딩하는 NVIDIA의 약 8B 연속 확산 언어 모델(Continuous Diffusion LM) 기본 가중치를 2026-11-12 Hugging Face에 공개." data-en="NVIDIA&#x27;s roughly 8B continuous diffusion language model that denoises in a 16-dimensional token-embedding space and decodes 64-token blocks in parallel; base weights released on Hugging Face 2026-11-12 under the NVIDIA Nemotron Open Model License (paper arXiv:2610.02665).">16차원 연속 토큰 임베딩 공간에서 잡음을 제거하며 64토큰 블록을 병렬 디코딩하는 NVIDIA의 약 8B 연속 확산 언어 모델(Continuous Diffusion LM) 기본 가중치를 2026-11-12 Hugging Face에 공개.</div>
+    <div class="item-evidence"><div class="evidence-setting"><span class="i18n" data-ko="평가 해당 없음" data-en="Evaluation not applicable">평가 해당 없음</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="결과" data-en="Result">결과</span></strong> <span class="i18n" data-ko="H100 1장에서 64토큰 블록당 32스텝 기준 256토큰 생성 시 초당 약 120~140토큰, 마스크 확산 LM과 경쟁 가능한 추론 정확도를 주장." data-en="The card reports about 120-140 tokens/s on one H100 for 256 generated tokens at 32 steps per 64-token block, and claims reasoning accuracy competitive with masked diffusion LMs.">H100 1장에서 64토큰 블록당 32스텝 기준 256토큰 생성 시 초당 약 120~140토큰, 마스크 확산 LM과 경쟁 가능한 추론 정확도를 주장.</span></div><div class="evidence-row"><strong><span class="i18n" data-ko="한계" data-en="Limitations">한계</span></strong> <span class="i18n" data-ko="지시 수행형이 아닌 사전학습 기본 모델이며 영어 전용, 4,096토큰 컨텍스트, CUDA bf16 전용이다." data-en="Pretrained base model rather than an assistant; English only, 4,096-token context, CUDA bf16 only.">지시 수행형이 아닌 사전학습 기본 모델이며 영어 전용, 4,096토큰 컨텍스트, CUDA bf16 전용이다.</span></div><a class="evidence-source" href="https://huggingface.co/nvidia/Nemotron-Labs-Sigma-8B" target="_blank" rel="noopener noreferrer"><span class="i18n" data-ko="평가 근거" data-en="Evidence">평가 근거</span></a></div>
+    <div class="item-taxonomy"><span class="taxonomy-chip taxonomy-domain">Language · Code · Reasoning</span><span class="taxonomy-chip taxonomy-event">Open Weights</span><span class="taxonomy-chip taxonomy-contribution">Model / Method</span><span class="taxonomy-chip taxonomy-tag">foundation model</span><span class="taxonomy-chip taxonomy-tag">open weights</span></div>
+  </div>
+</div>
+
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div><span class="i18n" data-ko="2026-11-23 KST 생성 · Robotics 7일 / Frontier AI 15일 기준 · 매일 09:00 KST 전후 업데이트 · 6개 소스 · Robotics 41건 + Frontier AI 2건" data-en="Generated 2026-11-23 KST · Robotics 7d / Frontier AI 15d · updated around 09:00 KST daily · 6 sources · Robotics 41 + Frontier AI 2">2026-11-23 KST 생성 · Robotics 7일 / Frontier AI 15일 기준 · 매일 09:00 KST 전후 업데이트 · 6개 소스 · Robotics 41건 + Frontier AI 2건</span></div>
+    <div class="divider"></div>
+    <div class="credit">
+      Made by <a href="https://github.com/SeongjuLee" target="_blank" rel="noopener">Seongju Lee</a> · Powered by ai-news-mcp
+    </div>
+  </div>
+</footer>
+
+<button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+  <span class="icon-light">&#9728;&#65039;</span>
+  <span class="icon-dark">&#9789;</span>
+</button>
+
+<script>
+(function() {
+  var saved = localStorage.getItem('theme');
+  if (saved) document.documentElement.setAttribute('data-theme', saved);
+})();
+function toggleTheme() {
+  var html = document.documentElement;
+  var current = html.getAttribute('data-theme');
+  var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  var next;
+  if (!current) {
+    next = prefersDark ? 'light' : 'dark';
+  } else if (current === 'dark') {
+    next = 'light';
+  } else {
+    next = 'dark';
+  }
+  html.setAttribute('data-theme', next);
+  localStorage.setItem('theme', next);
+}
+</script>
+
+<script src="https://gist-ailab.github.io/gail-daily-news/common-ui.js" defer></script>
+</body>
+</html>
